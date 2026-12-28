@@ -33,215 +33,156 @@
   }
 
   /* ---------------- Icons ---------------- */
-  function svgWrap(inner, vb) {
-    return '<svg viewBox="0 0 ' + (vb||64) + ' ' + (vb||64) + '" width="46" height="46" style="display:block;margin:0 auto 12px;">' +
+  function svgWrap(inner) {
+    return '<svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true" style="display:block;margin:0 auto 12px;">' +
       '<g stroke="#3a2f25" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">' + inner + '</g></svg>';
   }
-  /* mug with stacked liquid layers (top→bottom fractions of a 30px tall fill) */
-  function svgCup(layers, cold, foam) {
-    var x=18, top=20, w=28, h=26, r=4;
-    var fill='';
-    var y=top;
-    (layers||[]).forEach(function(L){
-      var lh=h*L.frac;
-      fill += '<rect x="'+(x+1)+'" y="'+y+'" width="'+(w-2)+'" height="'+(lh+0.5)+'" fill="'+L.color+'" stroke="none"></rect>';
-      y+=lh;
-    });
-    var body='<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="'+r+'"></rect>';
-    var handle=cold?'':'<path d="M'+(x+w)+' '+(top+5)+' q8 0 8 8 q0 8 -8 8"></path>';
-    var steam='';
-    var clip='<clipPath id="cc'+(x+top+(layers?layers.length:0)+Math.random()).toString(36).slice(2,7)+'"></clipPath>';
-    return svgWrap(steam + fill + body + handle);
+  function cup(color, topColor, cold) {
+    return svgWrap('<rect x="18" y="20" width="28" height="26" rx="4" fill="' + color + '"></rect>' +
+      (topColor ? '<path d="M19 29 V24 q0 -3 3 -3 h20 q3 0 3 3 V29 z" fill="' + topColor + '" stroke="none"></path>' : '') +
+      (cold ? '<rect x="23" y="24" width="8" height="8" fill="#fff" stroke-width="1.5"></rect><rect x="33" y="30" width="8" height="8" fill="#fff" stroke-width="1.5"></rect>'
+            : '<path d="M46 25 q8 0 8 8 q0 8 -8 8"></path>'));
   }
-  function svgBean(colors) {
-    var c = colors||['#8a5530'];
-    var out='';
-    if (c.length===1) {
-      out = '<ellipse cx="32" cy="32" rx="15" ry="20" fill="'+c[0]+'"></ellipse><path d="M32 13 Q28 32 32 51" stroke="#fbf7f1" stroke-width="2"></path>';
-    } else {
-      var cx=[22,42,32], cy=[26,26,44];
-      for (var i=0;i<Math.min(3,c.length);i++){
-        out += '<ellipse cx="'+cx[i]+'" cy="'+cy[i]+'" rx="9" ry="12" fill="'+c[i]+'"></ellipse>';
-      }
-    }
-    return svgWrap(out);
+  function apple(color) {
+    return svgWrap('<path d="M32 22 C22 14 12 21 13 34 C14 46 23 55 32 50 C41 55 50 46 51 34 C52 21 42 14 32 22 z" fill="' + color + '"></path><path d="M32 22 Q32 14 37 10"></path>');
   }
-  /* Coffee/liquid elements get an explicit fill (overrides the
-     shared <g fill="none"> from svgWrap) so each brew method reads
-     with a warm colour accent rather than pure line art; mechanical
-     parts (portafilter, dripper, press frame, etc.) stay as outline
-     strokes to keep them legible at icon size. */
-  var BREW_ICON = {
-    espresso: '<rect x="16" y="12" width="32" height="8" rx="2"></rect><line x1="26" y1="20" x2="26" y2="26"></line><line x1="38" y1="20" x2="38" y2="26"></line><path d="M22 28 h20 v10 q0 8 -10 8 q-10 0 -10 -8 z" fill="#6f4e37"></path><path d="M42 30 q8 0 8 7 q0 6 -7 6"></path>',
-    pourover: '<path d="M18 16 L46 16 L34 34 L30 34 Z"></path><line x1="24" y1="22" x2="40" y2="22"></line><path d="M25 36 h14 v8 q0 6 -7 6 q-7 0 -7 -6 z" fill="#6f4e37"></path>',
-    french: '<rect x="23" y="31" width="18" height="14" rx="1" fill="#6f4e37" stroke="none"></rect><rect x="22" y="16" width="20" height="30" rx="2"></rect><line x1="32" y1="6" x2="32" y2="16"></line><rect x="20" y="14" width="24" height="4" rx="2"></rect><line x1="22" y1="30" x2="42" y2="30"></line>',
-    drip: '<rect x="18" y="10" width="28" height="12" rx="2"></rect><path d="M24 22 L40 22 L36 30 L28 30 Z" fill="#6f4e37"></path><path d="M26 32 h12 v10 q0 5 -6 5 q-6 0 -6 -5 z" fill="#6f4e37"></path>',
-    aeropress: '<rect x="24" y="10" width="16" height="26" rx="2"></rect><line x1="26" y1="10" x2="26" y2="4"></line><line x1="38" y1="10" x2="38" y2="4"></line><rect x="22" y="36" width="20" height="4" rx="1"></rect><path d="M26 40 h12 v6 q0 4 -6 4 q-6 0 -6 -4 z" fill="#6f4e37"></path>',
-    moka: '<path d="M20 34 L26 20 L38 20 L44 34 Z" fill="#b0803f"></path><rect x="24" y="10" width="16" height="10" rx="1"></rect><line x1="40" y1="14" x2="48" y2="12"></line><path d="M20 34 h24 v6 q0 4 -6 4 h-12 q-6 0 -6 -4 z" fill="#6f4e37"></path>'
+  function bar(color, line) {
+    return svgWrap('<rect x="16" y="12" width="32" height="40" rx="3" fill="' + color + '"></rect><path d="M32 12 V52 M16 25.3 H48 M16 38.6 H48" stroke="' + line + '"></path>');
+  }
+  var TREAT_ICON = {
+    choc: '<path d="M12 28 L36 20 L52 28 L52 42 L28 50 L12 42 z" fill="#5a3420"></path><path d="M12 28 L28 36 L52 28 M28 36 V50" stroke="#d9b99a"></path>',
+    berry: '<rect x="18" y="22" width="28" height="30" rx="5" fill="#b3263e"></rect><rect x="16" y="13" width="32" height="9" rx="2" fill="#f1e3d3"></rect><rect x="23" y="31" width="18" height="11" fill="#fff" stroke-width="1.5"></rect>',
+    lemon: '<circle cx="32" cy="32" r="20" fill="#f6d33c"></circle><circle cx="32" cy="32" r="15" fill="#fdf0a8" stroke="none"></circle><path d="M32 17 V47 M19 24.5 L45 39.5 M45 24.5 L19 39.5" stroke="#d9ae12"></path>',
+    nuts: '<path d="M32 10 C22 10 20 20 23 27 C25 31 18 34 19 43 C20 51 26 55 32 55 C38 55 44 51 45 43 C46 34 39 31 41 27 C44 20 42 10 32 10 z" fill="#d6a566"></path><path d="M28 18 L36 24 M36 18 L28 24 M27 39 L37 47 M37 39 L27 47" stroke-width="1.5"></path>',
+    floral: '<g fill="#e9c6dd"><circle cx="32" cy="18" r="8"></circle><circle cx="45" cy="28" r="8"></circle><circle cx="40" cy="43" r="8"></circle><circle cx="24" cy="43" r="8"></circle><circle cx="19" cy="28" r="8"></circle></g><circle cx="32" cy="32" r="7" fill="#f6d33c"></circle>',
+    spice: '<circle cx="32" cy="32" r="20" fill="#b9732f"></circle><path d="M22 26 l5 3 M36 22 l4 4 M40 36 l-5 3 M26 41 l4 -4 M31 30 l3 2"></path>'
   };
-  function svgBrew(type){ return svgWrap(BREW_ICON[type] || BREW_ICON.drip); }
-  function svgGrind(type){
-    if (type==='whole') return svgBean(['#6f4e37','#8a5530','#5c4029']);
-    return svgWrap('<path d="M14 40 h36 v-6 q0 -4 -4 -4 h-28 q-4 0 -4 4 z" fill="#8a5530" stroke-width="1.5"></path>' +
-      '<circle cx="24" cy="20" r="1.6" fill="#6f4e37" stroke="none"></circle><circle cx="32" cy="16" r="1.6" fill="#6f4e37" stroke="none"></circle><circle cx="40" cy="20" r="1.6" fill="#6f4e37" stroke="none"></circle><circle cx="28" cy="26" r="1.6" fill="#6f4e37" stroke="none"></circle><circle cx="37" cy="26" r="1.6" fill="#6f4e37" stroke="none"></circle>');
-  }
+  var BREW_ICON = {
+    french: '<rect x="23" y="31" width="18" height="14" rx="1" fill="#6f4e37" stroke="none"></rect><rect x="22" y="16" width="20" height="30" rx="2"></rect><line x1="32" y1="6" x2="32" y2="16"></line><rect x="20" y="14" width="24" height="4" rx="2"></rect><line x1="22" y1="30" x2="42" y2="30"></line><path d="M42 22 q8 0 8 9 q0 8 -8 8"></path>',
+    espresso: '<rect x="14" y="10" width="36" height="12" rx="3"></rect><path d="M28 22 v5 M36 22 v5"></path><path d="M22 32 h20 v10 q0 8 -10 8 q-10 0 -10 -8 z" fill="#6f4e37"></path><path d="M42 34 q7 0 7 6 q0 5 -6 5"></path>',
+    filter: '<path d="M16 12 L48 12 L35 32 L29 32 Z" fill="#f1e3d3"></path><path d="M32 32 v5"></path><path d="M23 38 h18 v9 q0 6 -9 6 q-9 0 -9 -6 z" fill="#6f4e37"></path>',
+    moka: '<path d="M22 32 L25 14 H39 L42 32 Z"></path><path d="M22 32 h20 l3 18 h-26 z" fill="#b9b9b4"></path><path d="M41 17 h9 v12"></path><circle cx="32" cy="11" r="2.5" fill="#3a2f25"></circle>',
+    aeropress: '<rect x="22" y="8" width="20" height="5" rx="2"></rect><path d="M26 13 V22 M38 13 V22"></path><rect x="23" y="22" width="18" height="24" rx="2"></rect><rect x="24" y="34" width="16" height="11" fill="#6f4e37" stroke="none"></rect><rect x="18" y="46" width="28" height="5" rx="2"></rect>',
+    easy: '<path d="M20 20 H44 L39 46 H25 Z" fill="#c9a27c"></path><rect x="16" y="15" width="32" height="5" rx="2.5" fill="#f1e3d3"></rect>',
+    none: '<path d="M20 50 L23 26 q1 -8 9 -8 q8 0 9 8 L44 50 Z" fill="#d8d7d1"></path><path d="M41 28 q12 0 8 16 M23 28 L14 24 M27 13 h10"></path>'
+  };
 
   /* ---------------- Questions ---------------- */
-  /* Every question below either feeds userRadar() directly (taste
-     signal) or is purely logistical (grind, cups - fulfillment only,
-     not matching). Flagged inline so it's clear which is which. */
+  /* Rule for this quiz: nobody should need to know anything about
+     coffee to answer. Ask about food, drink and habits, say why we
+     ask (the why line links it back to coffee), and let
+     userRadar() do the translating. Every question changes the match. */
+  var QUIZ_VERSION = 2;
   var Q = [
-    { key:'flavours', eyebrow:'Flavour', q:'Which flavours pull you in?', hint:'Pick as many as you like - at least one.', multi:true, cols:2,
+    { key:'drink', q:'What do you usually order?', hint:'In a café, or at home.', why:'Black coffee lets lighter flavours come through. If you add milk or sugar, a richer coffee stands up to it better.', cols:3,
       opts:[
-        {v:'choc', t:'Chocolate / caramel / nuts', s:'Sweet, rich and comforting'},
-        {v:'redfruit', t:'Red fruits / berries', s:'Juicy, jammy and vibrant'},
-        {v:'citrus', t:'Citrus / stone fruits', s:'Bright, zingy and crisp'},
-        {v:'floral', t:'Floral / jasmine / rose', s:'Delicate and aromatic'},
-        {v:'earthy', t:'Earthy / spiced / tobacco', s:'Deep, savoury and bold'}
+        {v:'black', t:'Black coffee', s:'No milk, just coffee', icon:cup('#2f1d12')},
+        {v:'milky', t:'Milky coffee', s:'Latte, flat white, or a good splash of milk', icon:cup('#b98a5e','#f3e6d5')},
+        {v:'sweet', t:'Something sweet', s:'Mocha, caramel latte, or a sugar or two', icon:cup('#8a5530','#fff')},
+        {v:'iced', t:'Iced coffee', s:'Cold and refreshing', icon:cup('#8a5a3a',null,true)},
+        {v:'tea', t:'Usually tea', s:'I’m new to coffee', icon:cup('#c9772b')}
       ] },
-    { key:'avoid', eyebrow:'Preferences', q:'Anything you’d rather avoid?', hint:'Optional - pick any that apply, or skip this one.', multi:true, optional:true, cols:2,
+    { key:'treats', q:'Which of these would you reach for?', hint:'Pick as many as you like.', why:'Coffee can naturally taste of chocolate, nuts, fruit or even flowers. We look for one that tastes like things you already enjoy.', multi:true, cols:3,
       opts:[
-        {v:'sour', t:'Too sour or sharp', s:'We’ll dial back the acidity'},
-        {v:'bitter', t:'Too bitter or harsh', s:'We’ll steer clear of heavy roasts'},
-        {v:'heavy', t:'Too heavy or oily', s:'We’ll keep the body lighter'},
-        {v:'weak', t:'Too weak or watery', s:'We’ll pick something with more body'}
+        {v:'choc', t:'Chocolate brownie', s:'Rich and gooey', icon:svgWrap(TREAT_ICON.choc)},
+        {v:'nuts', t:'Peanut butter or nuts', s:'Toasty and moreish', icon:svgWrap(TREAT_ICON.nuts)},
+        {v:'berry', t:'Berries or jam', s:'Sweet and fruity', icon:svgWrap(TREAT_ICON.berry)},
+        {v:'lemon', t:'Lemon drizzle cake', s:'Zesty and fresh', icon:svgWrap(TREAT_ICON.lemon)},
+        {v:'floral', t:'Elderflower or Earl Grey', s:'Light and fragrant', icon:svgWrap(TREAT_ICON.floral)},
+        {v:'spice', t:'Ginger biscuits', s:'Warm and spicy', icon:svgWrap(TREAT_ICON.spice)}
       ] },
-    { key:'drink', eyebrow:'Your order', q:'What do you usually order?', hint:'Your go-to cup tells us a lot about how you take your coffee.', cols:3,
+    { key:'choc', q:'Which chocolate would you go for?', hint:'Pick your favourite.', why:'Coffee is a lot like chocolate. It can be sweet and mellow, or dark and bitter.', cols:2,
       opts:[
-        {v:'espresso', t:'Espresso', s:'A short, intense shot - no milk', icon:svgCup([{frac:0.8,color:'#2a1810'},{frac:0.2,color:'#9a6a40'}])},
-        {v:'americano', t:'Americano', s:'Espresso loosened with hot water', icon:svgCup([{frac:0.32,color:'#2a1810'},{frac:0.68,color:'#8a5a3a'}])},
-        {v:'flatwhite', t:'Flat white', s:'Steamed milk, barely any foam', icon:svgCup([{frac:0.4,color:'#3a2415'},{frac:0.6,color:'#e6d4bf'}])},
-        {v:'latte', t:'Latte', s:'Lots of milk, mild and creamy', icon:svgCup([{frac:0.3,color:'#3a2415'},{frac:0.7,color:'#ebdcc8'}])},
-        {v:'cappuccino', t:'Cappuccino', s:'Equal espresso, milk and airy foam', icon:svgCup([{frac:0.4,color:'#3a2415'},{frac:0.6,color:'#ead9c4'}])},
-        {v:'coldbrew', t:'Cold brew', s:'Steeped cold - smooth and low-acid', icon:svgCup([{frac:1,color:'#3b2616'}], true)}
+        {v:'white', t:'White or caramel', s:'The sweeter the better', icon:bar('#f4e4c1','#cdb27c')},
+        {v:'milk', t:'Milk chocolate', s:'Smooth and easy', icon:bar('#9a6238','#6d4122')},
+        {v:'dark', t:'Dark chocolate', s:'I like a bit of bitterness', icon:bar('#3b2115','#8a5a3a')},
+        {v:'fruit', t:'Chocolate with fruit in it', s:'Orange, cherry or raspberry', icon:bar('#8a4a2c','#f08a24')}
       ] },
-    { key:'milk', eyebrow:'Milk', q:'How do you take it?', hint:'Pick all that apply - black, dairy or plant milk.', multi:true, cols:3,
+    { key:'apple', q:'Pick an apple.', hint:'Pick the one you’d enjoy most.', why:'Some coffees have a fresh tang, like a crisp apple. Others are soft, with nothing sharp.', cols:2,
       opts:[
-        {v:'black', t:'Black', s:'No milk, just coffee', icon:svgCup([{frac:1,color:'#2f1d12'}])},
-        {v:'dairy', t:'Dairy milk', s:'Whole or semi-skimmed', icon:svgCup([{frac:0.45,color:'#3a2415'},{frac:0.55,color:'#e6d4bf'}])},
-        {v:'oat', t:'Oat milk', s:'Creamy, barista-style', icon:svgCup([{frac:0.45,color:'#3a2415'},{frac:0.55,color:'#e2cdb0'}])},
-        {v:'plant', t:'Other plant', s:'Almond, soy or coconut', icon:svgCup([{frac:0.45,color:'#3a2415'},{frac:0.55,color:'#ead9c0'}])},
-        {v:'depends', t:'Depends', s:'A bit of everything', icon:svgCup([{frac:0.5,color:'#3a2415'},{frac:0.5,color:'#e6d4bf'}])}
+        {v:'green', t:'Sharp and green', s:'Like a Granny Smith', icon:apple('#8cc152')},
+        {v:'pink', t:'Crisp, with a little tang', s:'Like a Pink Lady', icon:apple('#ec7a86')},
+        {v:'red', t:'Soft and sweet', s:'Like a Gala', icon:apple('#cf3b34')},
+        {v:'crumble', t:'I’d rather have crumble', s:'Warm, sweet, nothing sharp', icon:svgWrap('<path d="M12 32 H52 q0 18 -20 18 q-20 0 -20 -18 z" fill="#fff"></path><path d="M14 32 q3 -8 9 -6 q4 -8 10 -4 q8 -4 11 4 q6 0 6 6 z" fill="#d6a566"></path>')}
       ] },
-    { key:'roast', eyebrow:'Roast', q:'Do you have a roast preference?', hint:'How dark we take the bean changes everything.', cols:2,
+    { key:'feel', q:'How filling should your cup feel?', hint:'Think about how it feels to drink, not how strong it is.', why:'Some coffees feel light, like tea. Others feel thick and velvety, even without milk.', cols:3,
       opts:[
-        {v:'light', t:'Light roast', s:'Complex, fruity, higher acidity', icon:svgBean(['#bd824c'])},
-        {v:'medium', t:'Medium roast', s:'Balanced and versatile', icon:svgBean(['#8a5530'])},
-        {v:'dark', t:'Dark roast', s:'Bold, rich, lower acidity', icon:svgBean(['#3f2415'])},
-        {v:'any', t:'No preference', s:'Surprise me - match on taste', icon:svgBean(['#bd824c','#8a5530','#3f2415'])}
+        {v:'light', t:'Light', s:'Refreshing, like a cup of tea', icon:cup('#c9772b')},
+        {v:'mid', t:'In the middle', s:'Not too light, not too thick', icon:cup('#8a5a3a')},
+        {v:'thick', t:'Thick and cosy', s:'Like a hot chocolate', icon:cup('#4a2a1a','#7a4a30')}
       ] },
-    { key:'acidity', eyebrow:'Brightness', q:'How do you like the acidity?', hint:'Flat and mellow on the left, bright and zingy on the right. Acidity means brightness, not sourness.', scale:true,
-      levels:[['Flat & mellow','Very low acidity, smooth and soft.','Think: dark chocolate'],['Slightly mellow','A touch of lift, still soft.'],['Balanced & easy','Fresh, rounded, easy to drink.'],['Slightly bright','Noticeably lively and fruity.'],['Bright & zingy','Vivid, citrusy, high-energy.','Think: lemon juice']] },
-    { key:'body', eyebrow:'Mouthfeel', q:'How do you like the body?', hint:'Light and tea-like on the left, heavy and syrupy on the right. Think black tea vs melted chocolate.', scale:true,
-      levels:[['Light & tea-like','Very delicate, thin, and clean.','Think: black tea'],['Light & smooth','Delicate, but a touch softer and rounder.'],['Balanced','Medium body, easy-drinking.','Think: a standard cup of coffee'],['Rounded & fuller','Noticeably richer and a bit weightier.'],['Heavy & syrupy','Thick, velvety, and intense.','Think: melted chocolate']] },
-    { key:'sweetness', eyebrow:'Balance', q:'How do you like the balance?', hint:'Bold and bitter on the left, sweet and smooth on the right. Think black espresso vs caramel.', scale:true,
-      levels:[['Bold & bitter','Intense, drier, and roast-forward.','Think: black espresso'],['Bitter-leaning','A little rougher and less sweet.'],['Balanced','Even and easy-drinking.','Think: milk chocolate'],['Sweet-leaning','Softer and rounder, with more sweetness.'],['Sweet & smooth','Mellow, polished, and sweet.','Think: caramel']] },
-    { key:'brew', eyebrow:'Method', q:'How do you brew at home?', hint:'This shapes which beans we match you to, not just how we grind them.', cols:3,
+    { key:'avoid', q:'Has a coffee ever put you off?', hint:'Tick any that sound familiar, or skip this one.', why:'Some types of coffee are more likely to taste this way. We’ll steer you away from them.', multi:true, optional:true, cols:2,
       opts:[
-        {v:'espresso', t:'Espresso', s:'A short, pressurised, concentrated shot', icon:svgBrew('espresso')},
-        {v:'pourover', t:'Pour-over', s:'Hand-poured through a paper filter - V60, Chemex', icon:svgBrew('pourover')},
-        {v:'french', t:'French press', s:'Coffee steeped, then pressed with a plunger', icon:svgBrew('french')},
-        {v:'drip', t:'Filter / drip', s:'An automatic drip machine - your daily batch', icon:svgBrew('drip')},
-        {v:'aeropress', t:'AeroPress', s:'Pressed by hand through a small chamber', icon:svgBrew('aeropress')},
-        {v:'moka', t:'Moka pot', s:'Stovetop pot that brews espresso-strength coffee', icon:svgBrew('moka')}
+        {v:'sour', t:'It was sour', s:'It made me wince, like lemon juice'},
+        {v:'bitter', t:'It tasted burnt', s:'Harsh and bitter, like burnt toast'},
+        {v:'heavy', t:'It was too much', s:'Thick, heavy, hard to finish'},
+        {v:'weak', t:'It was watery', s:'Like it was barely there'}
       ] },
-    { key:'grind', eyebrow:'Grind', q:'Whole bean or ready-ground?', hint:'Fulfillment only - this doesn’t change which bean we match you to.', cols:2,
+    { key:'adventure', q:'Your favourite coffee shop has a new coffee that tastes fruity. Would you try it?', hint:'The fruity taste comes from the coffee bean itself, not a syrup.', why:'Some coffees taste like the coffee you already know. Others taste surprisingly different. This tells us which kind to match you with.', cols:3,
       opts:[
-        {v:'whole', t:'Whole bean', s:'Beans left whole - you grind fresh at home for the best flavour', icon:svgGrind('whole')},
-        {v:'ground', t:'Ground', s:'Pre-ground and ready to brew - we grind it to suit your method', icon:svgGrind('ground')}
+        {v:'usual', t:'No thanks', s:'I’ll stick with my usual'},
+        {v:'mix', t:'Maybe', s:'I’d want a sip first'},
+        {v:'new', t:'Yes please', s:'I like trying new things'}
       ] },
-    { key:'cups', eyebrow:'Habit', q:'How many cups fuel your day?', hint:'So we get your delivery rhythm right.', cols:4,
+    { key:'brew', q:'How do you make coffee at home?', hint:'Pick the one you use most.', why:'Each way of making coffee brings out different flavours. It also helps us tell you what to choose when you order.', cols:3,
       opts:[
-        {v:'1', t:'1', s:'cup a day', big:true},
-        {v:'2', t:'2', s:'cups a day', big:true},
-        {v:'3', t:'3', s:'cups a day', big:true},
-        {v:'4+', t:'4+', s:'cups a day', big:true}
+        {v:'french', t:'Cafetière', s:'The jug with a plunger', icon:svgWrap(BREW_ICON.french)},
+        {v:'espresso', t:'Coffee machine', s:'Makes small, strong shots', icon:svgWrap(BREW_ICON.espresso)},
+        {v:'filter', t:'Paper filter', s:'Poured by hand or in a filter machine', icon:svgWrap(BREW_ICON.filter)},
+        {v:'moka', t:'Stovetop pot', s:'The little metal pot on the hob', icon:svgWrap(BREW_ICON.moka)},
+        {v:'aeropress', t:'AeroPress', s:'The plastic tube you push down', icon:svgWrap(BREW_ICON.aeropress)},
+        {v:'easy', t:'Pods or instant', s:'Quick and easy', icon:svgWrap(BREW_ICON.easy)},
+        {v:'none', t:'I don’t yet', s:'I’d like to start', icon:svgWrap(BREW_ICON.none)}
       ] }
   ];
 
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function dist(a,b){ var s=0; for(var i=0;i<a.length;i++){ var d=a[i]-b[i]; s+=d*d; } return Math.sqrt(s); }
-  /* Roast preference used to be nothing more than a soft nudge to a
-     couple of flavour axes (acid/fruit/floral for light, body/cocoa
-     for dark) - which meant a strong flavour signal elsewhere could
-     easily outvote it, so someone who asked for a light roast could
-     end up matched to a medium-dark bean with no acknowledgement of
-     the mismatch. roastLevel() turns any roast label into a 1
-     (lightest) - 5 (darkest) number so ranking and copy can both
-     reason about how close a bean's roast actually is to what was
-     asked for. */
-  function roastLevel(str){
-    var s=(str||'').toLowerCase();
-    if(s.indexOf('light')>=0 && s.indexOf('medium')>=0) return 2;
-    if(s.indexOf('dark')>=0 && s.indexOf('medium')>=0) return 4;
-    if(s.indexOf('light')>=0) return 1;
-    if(s.indexOf('dark')>=0) return 5;
-    return 3;
-  }
-  function roastPrefLevel(pref){
-    if(pref==='light') return 1;
-    if(pref==='medium') return 3;
-    if(pref==='dark') return 5;
-    return null;
-  }
 
   /* ---------------- Scoring ---------------- */
+  /* Translates everyday answers into the six taste scores the matcher
+     uses: [fruity, floral, chocolatey, nutty, zingy, rich].
+     Each row says how much an answer moves each score. */
+  var BASE = [0.28,0.2,0.3,0.25,0.4,0.5];
+  var MOVES = {
+    drink:  { black:[0,0,0,0,0,0], milky:[0,0,.1,.1,-.08,.08], sweet:[0,0,.14,.1,-.06,.06], iced:[.1,0,0,0,.04,-.04], tea:[.04,.14,0,0,0,-.12] },
+    treats: { choc:[0,0,.5,.05,-.05,.15], nuts:[0,0,.1,.55,-.05,.05], berry:[.55,.08,0,0,.15,0], lemon:[.35,.1,0,0,.38,-.05], floral:[.15,.6,0,0,.15,-.1], spice:[0,0,.22,.15,-.05,.25] },
+    choc:   { white:[0,0,0,.15,-.06,0], milk:[0,0,.08,.14,-.02,0], dark:[0,0,.24,0,0,.18], fruit:[.24,.05,.05,0,.1,0] },
+    apple:  { green:[.1,.05,0,0,.3,0], pink:[.08,0,0,0,.14,0], red:[0,0,0,.05,-.08,0], crumble:[-.05,0,.08,.08,-.18,.05] },
+    feel:   { light:[.05,.08,-.05,0,.05,-.24], mid:[0,0,0,0,0,.04], thick:[0,0,.1,0,-.05,.28] },
+    avoid:  { sour:[-.05,0,0,0,-.22,0], bitter:[0,0,-.1,.05,0,-.08], heavy:[0,0,-.05,0,0,-.2], weak:[0,0,0,0,0,.18] },
+    adventure:{ usual:[-.1,-.1,.06,.12,-.05,0], mix:[0,0,0,0,0,0], new:[.18,.14,-.05,-.08,.08,0] },
+    brew:   { espresso:[0,0,.03,0,-.06,.1], moka:[0,0,.03,0,-.06,.1], filter:[.03,.03,0,0,.06,-.05], aeropress:[.03,.03,0,0,.06,-.05], french:[0,0,.05,0,0,.08], easy:[0,0,0,0,0,0], none:[0,0,0,0,0,0] }
+  };
   function userRadar(A){
-    var f=A.flavours||[], has=function(x){ return f.indexOf(x)>=0; };
-    var fruit=0.25, floral=0.2, cocoa=0.25, nutty=0.2, acid=0.3, body=0.35;
-    if(has('choc')){ cocoa+=0.5; nutty+=0.42; body+=0.15; }
-    if(has('redfruit')){ fruit+=0.5; acid+=0.2; }
-    if(has('citrus')){ fruit+=0.4; acid+=0.42; }
-    if(has('floral')){ floral+=0.6; acid+=0.12; }
-    if(has('earthy')){ body+=0.5; cocoa+=0.15; acid-=0.05; }
-    if(A.roast==='light'){ acid+=0.18; fruit+=0.12; floral+=0.12; }
-    else if(A.roast==='dark'){ body+=0.22; cocoa+=0.16; acid-=0.1; }
-    var d=A.drink;
-    if(d==='flatwhite'||d==='latte'||d==='cappuccino'){ cocoa+=0.12; nutty+=0.1; body+=0.1; acid-=0.08; }
-    else if(d==='espresso'||d==='americano'){ body+=0.12; cocoa+=0.06; }
-    else if(d==='coldbrew'){ body+=0.06; acid-=0.06; cocoa+=0.05; }
-    var m=A.milk||[];
-    if(m.indexOf('dairy')>=0||m.indexOf('oat')>=0||m.indexOf('plant')>=0){ cocoa+=0.08; body+=0.06; }
-
-    /* Brew method actually changes which bean gets recommended, not
-       just the "why this matches you" copy - a delicate, high-acid
-       natural would taste sour/thin under pressure or on a stovetop,
-       so espresso/moka nudge toward more body and gentler acidity,
-       while pour-over/AeroPress (which showcase clarity) nudge the
-       other way. */
-    var br=A.brew;
-    if(br==='espresso'||br==='moka'){ body+=0.15; acid-=0.08; }
-    else if(br==='pourover'||br==='aeropress'){ acid+=0.12; body-=0.08; }
-    else if(br==='french'){ body+=0.18; cocoa+=0.08; }
-    else if(br==='drip'){ body-=0.05; }
-
-    /* Direct brightness/mouthfeel sliders are a stronger, more
-       reliable signal than anything inferred from flavour or roast
-       choices, so they get a meaningful swing of their own, centred
-       on the default midpoint of 3 (no answer = no nudge). Sliders run
-       1-5 (five stops), so the 0-1 normalisation divides by 4, not 5. */
-    var acidVal=((A.acidity||3)-1)/4, bodyVal=((A.body||3)-1)/4;
-    acid+=(acidVal-0.4)*0.55;
-    body+=(bodyVal-0.4)*0.55;
-
-    var sw=((A.sweetness||3)-1)/4;
-    body+=(1-sw)*0.2; acid+=sw*0.1; cocoa+=(1-sw)*0.1;
-
-    /* "Anything to avoid" is the only negative signal in the quiz -
-       everything else only ever adds weight to an axis. This lets a
-       customer say "I like fruity, but not sour", which a purely
-       additive flavours list can't express. */
-    var av=A.avoid||[], avoids=function(x){ return av.indexOf(x)>=0; };
-    if(avoids('sour')){ acid-=0.22; fruit-=0.08; }
-    if(avoids('bitter')){ cocoa-=0.15; body-=0.08; }
-    if(avoids('heavy')){ body-=0.22; }
-    if(avoids('weak')){ body+=0.2; }
-
-    return [fruit,floral,cocoa,nutty,acid,body].map(function(v){ return Math.max(0.14,Math.min(1,v)); });
+    var out = BASE.slice();
+    Object.keys(MOVES).forEach(function(k){
+      var picks = [].concat(A[k]||[]);
+      /* Several treats share their pull, so ticking everything does
+         not push every score to the maximum. */
+      var share = k==='treats' && picks.length>1 ? 1/Math.sqrt(picks.length) : 1;
+      picks.forEach(function(p){
+        var m = MOVES[k][p]; if(!m) return;
+        for(var i=0;i<6;i++) out[i] += m[i]*share;
+      });
+    });
+    return out.map(function(v){ return Math.max(0.1,Math.min(1,v)); });
+  }
+  /* "This put me off" is treated as close to a veto: a style with that
+     trait is pushed well down the list, whatever else was picked. */
+  function clashes(radar, avoid){
+    var n=0;
+    (avoid||[]).forEach(function(a){
+      if(a==='sour' && radar[4]>0.65) n++;
+      if(a==='bitter' && radar[2]>0.8) n++;
+      if(a==='heavy' && radar[5]>0.8) n++;
+      if(a==='weak' && radar[5]<0.4) n++;
+    });
+    return n;
   }
   function initQuiz(root){
     var resultUrl = root.getAttribute('data-result-url') || '/match';
-    var A = { flavours:[], avoid:[], drink:null, milk:[], roast:null, acidity:3, body:3, brew:null, grind:null, sweetness:3, cups:null };
+    var A = { v:QUIZ_VERSION, drink:null, treats:[], choc:null, apple:null, feel:null, avoid:[], adventure:null, brew:null };
     var idx = 0;
 
     /* Captures the traffic source on arrival (before anything else
@@ -254,7 +195,6 @@
       var q=Q[idx], v=A[q.key];
       if(q.optional) return true;
       if(q.multi) return v && v.length>0;
-      if(q.scale) return true;
       return v!=null && v!=='';
     }
 
@@ -265,34 +205,6 @@
         '<span class="bm-opt__title"'+(o.big?' style="font-family:var(--bm-serif);font-weight:600;font-size:40px;line-height:1;"':'')+'>'+esc(o.t)+'</span>' +
         (o.s ? '<span class="bm-opt__sub">'+esc(o.s)+'</span>' : '');
       return '<button type="button" class="bm-opt'+center+(sel?' is-sel':'')+'" data-opt="'+esc(o.v)+'" aria-pressed="'+(sel?'true':'false')+'">'+inner+'</button>';
-    }
-
-    /* Five-stop slider (not six discrete buttons) - the thumb snaps to
-       whole steps 1-5 via the native range input's step, so touch and
-       mouse dragging both land cleanly on a stop. Numbers are never
-       shown to the visitor; only the three anchor labels (left/centre/
-       right) sit under the track, with the live descriptor for
-       whichever of the 5 stops is currently selected shown prominently
-       below. The descriptor updates via a direct DOM write on the
-       slider's 'input' event (see the root listener below) rather than
-       a full re-render, so dragging the thumb never fights the browser
-       or jumps the scroll position. */
-    function scaleHtml(q){
-      var val = A[q.key] || 3;
-      return '<div class="bm-scale">'
-        + '<input type="range" min="1" max="5" step="1" value="'+val+'" class="bm-scale__slider" data-scale-input aria-label="'+esc(q.q)+'">'
-        + '<div class="bm-scale__ends"><span>'+esc(q.levels[0][0])+'</span><span class="bm-scale__ends-mid">'+esc(q.levels[2][0])+'</span><span>'+esc(q.levels[4][0])+'</span></div>'
-        + scaleDescHtml(q,val)
-        + '</div>';
-    }
-
-    function scaleDescHtml(q,val){
-      var lvl = q.levels[val-1] || q.levels[2];
-      return '<div class="bm-scale__desc" data-scale-desc>'
-        + '<div class="bm-serif bm-scale__label">'+esc(lvl[0])+'</div>'
-        + '<div class="bm-scale__sub">'+esc(lvl[1])+'</div>'
-        + (lvl[2] ? '<div class="bm-scale__think">'+esc(lvl[2])+'</div>' : '')
-        + '</div>';
     }
 
     /* Continue is always shown - picking an option no longer jumps you
@@ -310,14 +222,14 @@
 
     function render(scrollTop){
       var q=Q[idx], total=Q.length;
-      var body = q.scale ? scaleHtml(q)
-        : '<div class="bm-opt-grid cols-'+(q.cols||2)+'">'+q.opts.map(function(o){ return optionHtml(q,o); }).join('')+'</div>';
+      var body = '<div class="bm-opt-grid cols-'+(q.cols||2)+'">'+q.opts.map(function(o){ return optionHtml(q,o); }).join('')+'</div>';
       root.innerHTML =
         '<div class="bm-quiz bm-fade-up">'
-        + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span class="bm-eyebrow">'+esc(q.eyebrow)+'</span><span class="bm-eyebrow">0'+(idx+1)+' / 0'+total+'</span></div>'
+        + '<span class="bm-eyebrow">Question '+(idx+1)+' of '+total+'</span>'
         + '<div class="bm-quiz__progress"><i style="width:'+((idx+1)/total*100)+'%"></i></div>'
         + '<h2 class="bm-quiz__q" style="margin-top:22px;max-width:16ch;">'+esc(q.q)+'</h2>'
         + '<p class="bm-quiz__hint">'+esc(q.hint)+'</p>'
+        + '<p class="bm-quiz__why"><b>Why we ask:</b> '+esc(q.why)+'</p>'
         + body
         + navHtml(q,total)
         + '</div>';
@@ -394,22 +306,9 @@
       }
     });
 
-    /* Live label update while dragging the slider - deliberately NOT a
-       full render() call, since rebuilding the DOM mid-drag would reset
-       the native range input and interrupt the gesture (especially on
-       touch). Only the descriptor block underneath is swapped out. */
-    root.addEventListener('input', function(e){
-      var sl=e.target.closest('[data-scale-input]');
-      if(!sl) return;
-      var q=Q[idx];
-      A[q.key]=parseInt(sl.value,10);
-      var descHolder=root.querySelector('[data-scale-desc]');
-      if(descHolder) descHolder.outerHTML=scaleDescHtml(q,A[q.key]);
-    });
-
     render(true);
   }
-  var RADAR_LABELS = ['Fruity','Floral','Cocoa','Nutty','Acidity','Body'];
+  var RADAR_LABELS = ['Fruity','Floral','Chocolatey','Nutty','Zingy','Rich'];
   /* Draws a 6-axis radar chart with two overlaid shapes so a customer
      can see AT A GLANCE why a bean was picked, not just read a list
      of reasons - userVec is their inferred taste target (from
@@ -436,7 +335,7 @@
       var anchor = Math.abs(p[0]-cx)<4 ? 'middle' : (p[0]>cx?'start':'end');
       return '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" font-size="11" fill="var(--bm-ink-3)" text-anchor="'+anchor+'" dominant-baseline="middle">'+esc(lab)+'</text>';
     }).join('');
-    return '<svg viewBox="0 0 280 272" width="240" height="234" style="display:block;">'
+    return '<svg viewBox="0 0 280 272" width="240" height="234" style="display:block;overflow:visible;" role="img" aria-label="Your taste compared with your matched coffee style">'
       + rings + axes
       + '<polygon points="'+polyPoints(userVec)+'" fill="rgba(43,59,255,0.14)" stroke="#2b3bff" stroke-width="2"></polygon>'
       + '<polygon points="'+polyPoints(beanVec)+'" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="4,3"></polygon>'
@@ -454,70 +353,81 @@
       + '<p style="max-width:24ch;margin-top:4px;font-size:13px;color:var(--bm-ink-3);">The closer the shapes overlap, the closer the match.</p>'
       + '</div>';
   }
-  /* ---------------- Pre-launch bean styles ---------------- */
-  /* Before real roasters are signed there are no named products to
-     promise, so pre-launch mode (a section setting on
-     sections/match-result.liquid) matches the visitor to a bean
-     STYLE instead. Same radar engine, honest reveal. Swap or extend
-     freely - radar axis order is [fruit, floral, cocoa, nutty, acid,
-     body], same as BEANS. */
+  /* ---------------- Coffee styles ---------------- */
+  /* Plain-English name first, coffee terms second and always explained.
+     ORDER MATTERS: roasters.styles in Supabase uses these positions
+     (1-5), so do not reorder. radar order is
+     [fruity, floral, chocolatey, nutty, zingy, rich]. */
   var STYLES = [
-    { name:'Light, washed Ethiopian', short:'The bright & floral one',
-      process:'Washed', roast:'Light', typical:'Ethiopia · Kenya', brewFit:'Pour-over · AeroPress',
-      notes:['Jasmine','Bergamot','White peach'], radar:[0.92,0.85,0.18,0.12,0.9,0.32],
-      story:'Grown high, washed clean and roasted whisper-light, this style drinks more like a cold-pressed juice than a morning cup - floral lift, citrus snap, tea-like body. The style small Ethiopian-focused roasters do best.',
-      buy:'Look for “washed Ethiopian” or “Yirgacheffe” on the bag, roast date within a month. Specialty brands stocked by most big UK supermarkets get close - or ask your local café for their brightest single origin as a black filter.' },
-    { name:'Honey-processed Colombian, medium roast', short:'The balanced one',
-      process:'Honey', roast:'Medium', typical:'Colombia · Central America', brewFit:'French press · Filter',
-      notes:['Red apple','Cane sugar','Cocoa nib'], radar:[0.62,0.38,0.6,0.4,0.62,0.62],
-      story:'Slow-dried in its own sugars and taken to a gentle medium, this style balances fruit and comfort - orchard sweetness up front, a cocoa finish that lingers. The workhorse style of great smallholder co-ops.',
-      buy:'Look for “Colombian, medium roast” or “honey process”. Supermarket own-label Colombian single origins get surprisingly close. At a café: a flat white on the house blend.' },
-    { name:'Dark natural-process blend, built for milk', short:'The rich & chocolatey one',
-      process:'Natural', roast:'Medium-dark', typical:'Brazil · Sumatra · Guatemala', brewFit:'Espresso · Moka pot',
-      notes:['Dark chocolate','Molasses','Clove'], radar:[0.2,0.1,0.9,0.62,0.25,0.92],
-      story:'Deep-roasted naturals with real density - molasses, dark chocolate and a spiced edge that punches through milk instead of vanishing into it. The style espresso-first roasters build their reputation on.',
-      buy:'Look for “natural process” dark roasts or espresso blends naming Brazil or Sumatra. Skip bags that only say “intensity 10” with no origin. At a café: an oat flat white.' },
-    { name:'Nutty Brazilian, medium roast', short:'The smooth & nutty one',
-      process:'Pulped natural', roast:'Medium', typical:'Brazil · Peru', brewFit:'Filter · French press',
-      notes:['Hazelnut','Milk chocolate','Soft caramel'], radar:[0.3,0.15,0.55,0.85,0.3,0.6],
-      story:'Low-grown sweetness, gentle acidity and a nut-butter smoothness that makes it almost impossible to brew badly. The style that turns "I just want a nice coffee" people into regulars.',
-      buy:'Look for "Brazil" plus "pulped natural" or nutty notes on the bag, medium roast. Most supermarket "smooth" blends are built on this profile, a fresh single origin beats them easily. At a café: a cortado or flat white.' },
-    { name:'Juicy natural Ethiopian', short:'The jammy & fruity one',
-      process:'Natural', roast:'Light-medium', typical:'Ethiopia · Rwanda', brewFit:'Pour-over · Filter',
-      notes:['Blueberry','Strawberry jam','Dark honey'], radar:[0.95,0.45,0.35,0.2,0.68,0.5],
-      story:'Dried inside the whole cherry, this style soaks up fruit until the cup tastes like berry jam, big sweetness, medium body, softer edges than washed coffees. The style that made natural-process famous.',
-      buy:'Look for "natural Ethiopian" or berry notes on the bag. If a roaster lists blueberry, this is it. At a café: a black filter, and let it cool a little, the fruit gets louder.' }
+    { name:'Bright and fresh', radar:[0.92,0.85,0.18,0.12,0.9,0.32],
+      story:'Light and fragrant, closer to a lovely cup of tea than a strong coffee. Expect a floral smell and a fresh, citrusy taste. Try it without milk first.',
+      notes:['Lemon','Peach','Floral tea'],
+      bag:[['Ethiopia or Kenya','Countries well known for this taste.'],['Light roast','Roasted for less time, which keeps the fresh, fruity flavours.'],['Washed','The fruit around the bean is rinsed off before drying, for a cleaner taste.']] },
+    { name:'Sweet and balanced', radar:[0.62,0.38,0.6,0.4,0.62,0.62],
+      story:'A bit of everything, with nothing shouting. Gentle fruit to start, a soft chocolate finish, and happy with or without milk.',
+      notes:['Red apple','Brown sugar','Cocoa'],
+      bag:[['Colombia or Central America','Places well known for balanced coffee.'],['Medium roast','The middle ground: not too light, not too dark.'],['Honey process','Some sticky fruit is left on the bean as it dries, which adds sweetness. There is no honey in it.']] },
+    { name:'Rich and chocolatey', radar:[0.2,0.1,0.9,0.62,0.25,0.92],
+      story:'Deep, bold and comforting, like dark chocolate with a little warm spice. It still tastes of coffee once you add milk.',
+      notes:['Dark chocolate','Treacle','Warm spice'],
+      bag:[['Brazil, Sumatra or Guatemala','Often used for rich, full coffees.'],['Medium-dark roast','Roasted for longer, for a bolder and more bitter-sweet taste.'],['Espresso blend','A mix made to taste bold. You can use it without a coffee machine.']] },
+    { name:'Smooth and nutty', radar:[0.3,0.15,0.55,0.85,0.3,0.6],
+      story:'Easy to drink and hard to get wrong. Think toasted nuts and milk chocolate, with nothing sharp. A great everyday cup.',
+      notes:['Hazelnut','Milk chocolate','Caramel'],
+      bag:[['Brazil or Peru','Countries well known for smooth, nutty coffee.'],['Medium roast','The middle ground: not too light, not too dark.'],['Pulped natural','The skin comes off but some fruit stays on as the bean dries, for a sweeter, smoother cup.']] },
+    { name:'Fruity and jammy', radar:[0.95,0.45,0.35,0.2,0.68,0.5],
+      story:'The one that makes people say “that’s coffee?” Big, sweet berry flavours, a bit like jam. Let it cool for a few minutes and the fruit comes through more.',
+      notes:['Blueberry','Strawberry jam','Honey'],
+      bag:[['Ethiopia or Rwanda','Countries well known for fruity coffee.'],['Light or light-medium roast','Roasted for less time, which keeps the fruit flavours.'],['Natural','The bean is dried inside the whole fruit, which gives it that jammy taste.']] }
   ];
-  /* Style index -> position in the stats bars (fruity, cocoa, balanced). */
-  var STYLE_STAT_INDEX = { 0:0, 1:2, 2:1, 3:1, 4:0 };
-  var STAT_LABELS = ['Fruity & bright','Rich & chocolatey','Balanced'];
-  /* Human-readable archetype from the two strongest radar axes -
-     doubles as the profile:x-y customer tag in Shopify, which is
-     what makes the waitlist segmentable. */
+  /* Short tag saved with each signup so the email list can be grouped
+     by taste. Internal only, so the wording stays as it was. */
   var TAG_AXES = ['fruity','floral','cocoa','nutty','bright','full'];
   function archetype(u){
     var idx = u.map(function(v,i){ return [v,i]; }).sort(function(a,b){ return b[0]-a[0]; });
     return TAG_AXES[idx[0][1]] + '-' + TAG_AXES[idx[1][1]];
   }
+  /* “Sweet and balanced” sits in the middle of the chart, so without a
+     small handicap it wins about half of all quizzes by default. */
+  var MIDDLE_HANDICAP = 0.12;
   function styleBest(A){
-    var u=userRadar(A), rp=roastPrefLevel(A.roast), best=null;
+    var u=userRadar(A), best=null;
     STYLES.forEach(function(s,i){
-      var d=dist(s.radar,u);
-      if(rp){ d += Math.abs(roastLevel(s.roast)-rp)*0.15; }
-      if(!best || d<best.d){ best={ index:i, d:d, score:Math.max(72,Math.min(98,Math.round(100-(d/Math.sqrt(6))*62))) }; }
+      var raw=dist(s.radar,u), d=raw+clashes(s.radar,A.avoid)*0.4+(i===1?MIDDLE_HANDICAP:0);
+      if(!best || d<best.d){ best={ index:i, d:d, score:Math.max(72,Math.min(98,Math.round(100-(raw/Math.sqrt(6))*62))) }; }
     });
     return best;
   }
-  var BREW_LABEL = { espresso:'espresso machine', pourover:'pour-over', french:'French press', drip:'filter machine', aeropress:'AeroPress', moka:'moka pot' };
+  /* What to choose at the roaster's checkout, by how they make coffee. */
+  var GRIND = 'If you have a coffee grinder, buy whole beans. If not, choose ground coffee and pick ';
+  var ORDER_TIP = {
+    french: GRIND+'“cafetière” (some roasters call it “French press”).',
+    espresso: 'If your machine grinds the beans for you, buy whole beans. If not, choose ground coffee and pick “espresso”.',
+    filter: GRIND+'“filter”.',
+    moka: GRIND+'“moka pot” or “stovetop”.',
+    aeropress: GRIND+'“AeroPress”, or “filter” if it isn’t listed.',
+    easy: 'Most independent roasters sell beans or ground coffee, which won’t work in a pod machine or dissolve like instant. A cafetière is the easiest way in: add ground coffee and hot water, wait four minutes, then push the plunger down. Pick “cafetière” when you order.',
+    none: 'A cafetière is the easiest way to start: add ground coffee and hot water, wait four minutes, then push the plunger down. Choose ground coffee and pick “cafetière” when you order.'
+  };
+  /* Each reason only appears if it is true of the matched style. */
   function styleReasons(style, A){
-    var out=[];
-    if(A.roast && A.roast!=='any') out.push('You asked for a '+A.roast+' roast - this style is roasted '+style.roast.toLowerCase()+'.');
-    if(A.brew) out.push('Profiled to shine on your '+(BREW_LABEL[A.brew]||A.brew)+' ('+style.brewFit+' territory), not just survive it.');
-    if((A.flavours||[]).length) out.push('Leans into the flavours you picked: '+style.notes.slice(0,2).join(', ').toLowerCase()+' territory.');
-    if((A.avoid||[]).indexOf('bitter')>=0) out.push('Steers clear of the harsh, bitter edge you asked us to avoid.');
-    if((A.avoid||[]).indexOf('sour')>=0) out.push('Low-acidity style - none of the sourness you asked us to avoid.');
-    if(A.acidity>=4) out.push('Bright, zingy acidity to match where you set the brightness slider.');
-    if(A.body>=4) out.push('Heavy, syrupy body - exactly where you set the mouthfeel slider.');
+    var r=style.radar, out=[], t=A.treats||[], av=A.avoid||[];
+    function has(list,x){ return list.indexOf(x)>=0; }
+    var treat=[['choc',2,.55,'You’d reach for a brownie, and this has a chocolatey side.'],['nuts',3,.6,'You like nuts, and this has a toasty, nutty taste.'],['berry',0,.6,'You like berries and jam, and this has plenty of fruit.'],['lemon',4,.6,'You like lemon drizzle, and this has a similar fresh zing.'],['floral',1,.45,'You like fragrant flavours, and this has a floral side.'],['spice',5,.8,'You like ginger biscuits, and this has a warm, spicy edge.']];
+    treat.filter(function(x){ return has(t,x[0]) && r[x[1]]>=x[2]; }).slice(0,2).forEach(function(x){ out.push(x[3]); });
+    if(has(av,'sour') && r[4]<=0.35) out.push('Sour coffee put you off. This one is gentle, with nothing sharp.');
+    if(has(av,'bitter') && r[2]<=0.6) out.push('Burnt-tasting coffee put you off. This style isn’t roasted dark, so it’s less likely to taste harsh.');
+    if(has(av,'weak') && r[5]>=0.6) out.push('Watery coffee put you off. This one has plenty to it.');
+    if(has(av,'heavy') && r[5]<=0.5) out.push('Heavy coffee put you off. This one is lighter to drink.');
+    if(A.choc==='dark' && r[2]>=0.8) out.push('You like dark chocolate, and this has that same bitter-sweet taste.');
+    if((A.apple==='green'||A.apple==='pink') && r[4]>=0.6) out.push('You like a bit of tang in an apple, and this has some too.');
+    if((A.apple==='red'||A.apple==='crumble') && r[4]<=0.35) out.push('You prefer soft and sweet over sharp, and so does this.');
+    if(A.feel==='light' && r[5]<=0.5) out.push('You wanted something light to drink, and it is.');
+    if(A.feel==='thick' && r[5]>=0.6) out.push('You wanted a cup that feels cosy and full, and it does.');
+    if((A.drink==='milky'||A.drink==='sweet') && r[5]>=0.6) out.push('It’s full enough that you’ll still taste the coffee through milk.');
+    if(A.adventure==='new' && r[0]>=0.9) out.push('You like trying new things, and this isn’t what most people expect coffee to taste like.');
+    if(A.adventure==='usual' && r[3]>=0.6) out.push('You know what you like, and this is a familiar, classic coffee taste.');
+    if(!out.length) out.push('It’s the closest overall fit to the mix of things you told us.');
     return out.slice(0,4);
   }
 
@@ -549,8 +459,8 @@
   function initMatch(root){
     var data = null;
     try { data = JSON.parse(sessionStorage.getItem('bm_match') || 'null'); } catch(err){}
-    if(!data || !data.answers){
-      root.innerHTML = '<div class="narrow center"><h1 class="h2">Take the quiz first.</h1><p class="lede" style="margin:1rem auto 2rem">Answer a few questions and we will match you to a style of coffee and the roasters who make it.</p><a class="btn primary" href="/quiz">Take the quiz</a></div>';
+    if(!data || !data.answers || data.answers.v !== QUIZ_VERSION){
+      root.innerHTML = '<div class="narrow center"><h1 class="h2">Take the quiz first.</h1><p class="lede" style="margin:1rem auto 2rem">Answer a few questions and we will match you to a coffee you should enjoy.</p><a class="btn primary" href="/quiz">Take the quiz</a></div>';
       return;
     }
     var A = data.answers, u = userRadar(A), best = styleBest(A), s = STYLES[best.index];
@@ -569,7 +479,7 @@
         + '<h1 class="h2">Your taste profile is ready.</h1>'
         + '<p class="pct"><b>'+best.score+'%</b> match to your ideal coffee style</p>'
         + '<p class="blur" aria-hidden="true">'+blur+'</p>'
-        + '<ul class="ticks"><li>The <b>style of coffee</b> you are matched to</li><li>Your <b>taste radar</b>, mapped</li><li>The <b>independent roasters</b> who make it</li><li>Why it suits your <b>'+esc(BREW_LABEL[A.brew]||'brew method')+'</b></li></ul>'
+        + '<ul class="ticks"><li>The <b>style of coffee</b> you are matched to</li><li>A <b>picture of your taste</b></li><li>The <b>independent roasters</b> who make it</li><li><b>What to choose</b> when you order</li></ul>'
         + '<form id="gate" class="gate-form" novalidate>'
         +   '<input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">'
         +   '<input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">'
@@ -615,15 +525,16 @@
       root.innerHTML =
         '<div class="wrap rv in">'
         + '<div class="res-grid">'
-        +   '<div class="radar-card">'+radarSvg(u, s.radar)+radarLegendHtml(s.short)+'</div>'
+        +   '<div class="radar-card">'+radarSvg(u, s.radar)+radarLegendHtml(s.name)+'</div>'
         +   '<div><p class="pct"><b>'+best.score+'%</b> style match</p>'
         +     '<h1 class="h2" style="margin:.4rem 0 1rem">'+esc(s.name)+'</h1>'
         +     '<p class="lede">'+esc(s.story)+'</p>'
         +     '<div class="chips">'+s.notes.map(function(n){ return '<span>'+esc(n)+'</span>'; }).join('')+'</div>'
-        +     '<dl class="meta"><div><dt>Typical origins</dt><dd>'+esc(s.typical)+'</dd></div><div><dt>Process</dt><dd>'+esc(s.process)+'</dd></div><div><dt>Roast</dt><dd>'+esc(s.roast)+'</dd></div><div><dt>Best on</dt><dd>'+esc(s.brewFit)+'</dd></div></dl>'
         +   '</div></div>'
         + '<div id="roasters"><section class="block"><p class="lede">Finding roasters...</p></section></div>'
-        + '<section class="block"><h2 class="h3">Why this style matches you</h2><ul class="reasons">'+reasons.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('')+'</ul></section>'
+        + '<section class="block"><h2 class="h3">Why we picked this for you</h2><ul class="reasons">'+reasons.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('')+'</ul></section>'
+        + '<section class="block"><h2 class="h3">What to look for on the bag</h2><p class="lede" style="margin-top:.75rem">Coffee bags can be confusing. These are the words to spot.</p><dl class="bagwords">'+s.bag.map(function(b){ return '<div><dt>'+esc(b[0])+'</dt><dd>'+esc(b[1])+'</dd></div>'; }).join('')+'</dl></section>'
+        + '<section class="block"><h2 class="h3">When you order</h2><p class="lede" style="max-width:56ch;margin-top:.75rem">'+esc(ORDER_TIP[A.brew]||ORDER_TIP.none)+'</p></section>'
         + '<p style="margin-top:2.5rem"><a class="btn line" href="/quiz">Retake the quiz</a></p>'
         + '</div>';
       var holder = document.getElementById('roasters');

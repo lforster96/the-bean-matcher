@@ -111,7 +111,8 @@ footer{padding:3.5rem 0 2rem;font-size:.875rem;color:var(--ink-3)}
 .bm-quiz__progress{height:3px;border-radius:9px;background:rgba(18,18,18,.08);margin:.7rem 0 1.75rem;overflow:hidden}
 .bm-quiz__progress i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .6s var(--spring)}
 .bm-quiz__q{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.03em;line-height:1.1;font-weight:650;margin-top:0!important;max-width:none!important}
-.bm-quiz__hint{color:var(--ink-3);margin:.6rem 0 1.5rem;font-size:.9375rem}
+.bm-quiz__hint{color:var(--ink-3);margin:.6rem 0 0;font-size:.9375rem}
+.bm-quiz__why{color:var(--ink-2);margin:.9rem 0 1.5rem;padding:.75rem 1rem;border-radius:12px;background:var(--tint);font-size:.9375rem;line-height:1.45}
 .bm-quiz__nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.75rem}
 .bm-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:980px;font-weight:550;padding:.85rem 1.6rem;transition:transform .35s var(--spring),background .2s}
 .bm-btn-link{color:var(--accent);padding:.5rem .25rem;font-weight:550}
@@ -175,6 +176,9 @@ footer{padding:3.5rem 0 2rem;font-size:.875rem;color:var(--ink-3)}
 .reasons{list-style:none;padding:0;margin-top:1rem;max-width:60ch}
 .reasons li{padding:.7rem 0 .7rem 1.5rem;border-top:1px solid var(--line);color:var(--ink-2);position:relative}
 .reasons li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:700}
+.bagwords{margin-top:1.25rem;max-width:60ch}
+.bagwords div{padding:.9rem 0;border-top:1px solid var(--line)}
+.bagwords dt{font-weight:600}.bagwords dd{margin:0;color:var(--ink-2)}
 
 /* partner */
 .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
