@@ -20,3 +20,17 @@
 .beanband .h2{max-width:18ch;color:#fff}
 .beanband .lede{max-width:46ch;color:rgba(255,255,255,.82)}
 .beanband .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#aab2ff;margin-bottom:1rem}
+
+/* Apple-style refinements: one material, hairline edges, spring reveals, adaptive accessibility */
+.st-img{border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(18,18,18,.06),0 30px 60px -30px rgba(18,18,18,.28);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s cubic-bezier(.16,1,.3,1)}
+.st-img:hover{transform:translateY(-4px) scale(1.01)}
+.st-img:active{transform:scale(.99);transition-duration:.1s}
+.js .step.rv .st-img{opacity:0;transform:scale(.96) translateY(16px);transition:opacity .9s cubic-bezier(.16,1,.3,1) .12s,transform .9s cubic-bezier(.16,1,.3,1) .12s,box-shadow .6s}
+.js .step.rv.in .st-img{opacity:1;transform:none}
+.js .step.rv.in .st-img:hover{transform:translateY(-4px) scale(1.01)}
+.step h3{letter-spacing:-.022em;line-height:1.12}
+.st-txt p{max-width:38ch}
+.beanband .h2{letter-spacing:-.03em;line-height:1.04}
+@media (prefers-reduced-motion:reduce){.js .step.rv .st-img{opacity:1;transform:none;transition:none}.st-img:hover{transform:none}}
+@media (prefers-reduced-transparency:reduce){.bar-in{background:#f6f5f1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media (prefers-contrast:more){.st-img{box-shadow:0 0 0 2px #121212}.step .n{border-width:3px}}
