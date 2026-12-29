@@ -458,6 +458,16 @@
      a retake never records them as agreeing to words they did not see. */
   var OLD_CONSENT_TEXT = 'I agree to The Bean Matcher saving my taste profile and emailing me my matches and occasional coffee tips. I can unsubscribe at any time.';
 
+  /* ============ Unsubscribe page (link in every email) ============ */
+  function initUnsub(root){
+    var t = (new URLSearchParams(location.search).get('t') || '').trim();
+    function show(h, msg){ root.innerHTML = '<div class="narrow center"><h1 class="h2">'+h+'</h1><p class="lede" style="margin:1rem auto 2rem">'+msg+'</p><a class="btn line" href="/">Back to the site</a></div>'; }
+    if(!/^[0-9a-f-]{36}$/i.test(t)){ show('That link does not look right', 'Please use the unsubscribe link in your email, or email lawrence@thebeanmatcher.co.uk and we will remove you.'); return; }
+    rpc('unsubscribe', { p_token: t }).then(function(){
+      show('You are unsubscribed', 'We will not email you again. If this was a mistake, retake the quiz any time and tick the box to hear from us again.');
+    }).catch(function(){ show('That did not work', 'Please try again, or email lawrence@thebeanmatcher.co.uk and we will remove you.'); });
+  }
+
   /* ============ Match page ============ */
   function initMatch(root){
     var data = null;
@@ -472,26 +482,34 @@
     try { unlocked = localStorage.getItem('bm_unlocked') === '1'; savedEmail = localStorage.getItem('bm_email') || ''; savedConsent = localStorage.getItem('bm_consent') || OLD_CONSENT_TEXT; } catch(err){}
 
     function save(email, consent){
-      return rpc('submit_signup', { p_email: email, p_consent: true, p_consent_text: consent, p_answers: A, p_profile: arch, p_source: src.source });
+      var extra = { style: best.index+1, score: best.score, radar: u.map(function(v){ return Math.round(v*100)/100; }) }, withStyle = {};
+      Object.keys(A).forEach(function(k){ withStyle[k] = A[k]; }); Object.keys(extra).forEach(function(k){ withStyle[k] = extra[k]; });
+      return rpc('submit_signup', { p_email: email, p_consent: true, p_consent_text: consent, p_answers: withStyle, p_profile: arch, p_source: src.source });
     }
 
-    /* Partial gate: the style, taste picture, reasons and buying tips are always
-       free. An email is only asked for to see roasters, or to hear when they join. */
-    function signup(n){
-      var some = n > 0;
+    /* Email gate. The style, taste picture, reasons and buying tips are always
+       free on this page. The recommended roasters (with affiliate links) are only
+       sent by email, so an address is asked for to receive them. */
+    function signup(){
       return '<section class="block"><div class="signup">'
-        + '<h2 class="h3">'+(some ? (n === 1 ? 'We have a roaster for your style' : 'We have '+n+' roasters for your style') : 'Want to know when roasters for your style join?')+'</h2>'
-        + '<p>'+(some ? 'Add your email to see who they are. We will also save your taste profile.' : 'We are signing up independent UK roasters now. Add your email and we will tell you when one suits your taste. Everything else on this page is yours either way.')+'</p>'
+        + '<h2 class="h3">Want roaster recommendations?</h2>'
+        + '<p>Add your email and we will send you your matched roasters, with links to buy from them, and your taste chart. If we do not have a roaster for your style yet, we will tell you when one joins. Everything else on this page is yours either way.</p>'
         + '<form id="gate" class="gate-form" novalidate>'
         +   '<input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">'
         +   '<label class="gate-label" for="gate-email">Email address</label>'
         +   '<input type="email" id="gate-email" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="gate-err">'
         +   '<label class="consent"><input type="checkbox" name="consent" required><span>'+esc(CONSENT_TEXT)+' <a href="/privacy">Privacy policy</a>.</span></label>'
-        +   '<button class="btn primary" type="submit">'+(some ? 'Show my roasters' : 'Tell me when they join')+'</button>'
+        +   '<button class="btn primary" type="submit">Email me my matches</button>'
         +   '<p class="err" id="gate-err" aria-live="polite"></p>'
         + '</form></div></section>';
     }
-    function bindSignup(label){
+    function inbox(){
+      var who = justSaved || savedEmail;
+      return '<section class="block"><div class="signup"><h2 class="h3" id="roasters-head" tabindex="-1">Check your inbox</h2>'
+        + '<p>'+(justSaved ? 'We have sent your matches' : 'Your matches were sent')+(who ? ' to <b>'+esc(who)+'</b>' : '')+'. It can take a few minutes, and it is worth checking your junk folder. It is from lawrence@thebeanmatcher.co.uk.</p>'
+        + '<p class="fine">If we do not have a roaster for your style yet, the email says so, and we will let you know when one joins.</p></div></section>';
+    }
+    function bindSignup(){
       var form = document.getElementById('gate'), err = document.getElementById('gate-err');
       if(!form) return;
       form.addEventListener('submit', function(e){
@@ -509,32 +527,14 @@
           var h = document.getElementById('roasters-head'); if(h) h.focus();
         };
         if(form.company.value){ done(); return; }
-        save(email, CONSENT_TEXT).then(done).catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent='That did not save. Please check your connection and try again.'; });
+        save(email, CONSENT_TEXT).then(done).catch(function(){ btn.disabled=false; btn.textContent='Email me my matches'; err.textContent='That did not save. Please check your connection and try again.'; });
       });
-    }
-
-    function roasterCards(mine){
-      var head = '<section class="block"><h2 class="h3" id="roasters-head" tabindex="-1">';
-      if(!mine.length){
-        return head + (justSaved ? 'Thanks, you are on the list.' : 'You are on the list.') + '</h2><p class="lede" style="max-width:56ch;margin-top:.75rem">'
-          + (failed ? 'We could not check for roasters just now. Refresh the page to try again.' : 'We are signing up independent roasters now.'+(justSaved ? ' We have saved '+esc(justSaved)+' with your taste profile, so we can tell you when one suits your style.' : ' Your taste profile is saved, so we can tell you when one suits your style.'))
-          + '</p></section>';
-      }
-      head += 'Roasters for your style</h2>';
-      return head + '<div class="cards">' + mine.map(function(x){
-        return '<div class="rcard"><h3>'+esc(x.name)+'</h3>'
-          + (x.location ? '<div class="loc">'+esc(x.location)+'</div>' : '')
-          + (x.blurb ? '<p>'+esc(x.blurb)+'</p>' : '')
-          + '<a class="btn primary" href="/go?r='+encodeURIComponent(x.slug)+'&s='+encodeURIComponent(src.source)+'" target="_blank" rel="sponsored noopener" data-roaster="'+esc(x.name)+'">View at '+esc(x.name)+' &rarr;</a></div>';
-      }).join('') + '</div>'
-      + '<p class="fine">You will buy directly from the roaster. We may earn a commission if you do, at no extra cost to you. <a href="/how-we-make-money">How we make money</a>.</p></section>';
     }
     function drawRoasters(){
       var holder = document.getElementById('roasters');
-      var mine = (list||[]).filter(function(x){ return (x.styles||[]).indexOf(best.index+1) >= 0; });
-      if(unlocked){ holder.innerHTML = roasterCards(mine); return; }
-      holder.innerHTML = signup(mine.length);
-      bindSignup(mine.length ? 'Show my roasters' : 'Tell me when they join');
+      if(unlocked){ holder.innerHTML = inbox(); return; }
+      holder.innerHTML = signup();
+      bindSignup();
     }
 
     function results(){
@@ -554,8 +554,7 @@
         + '<section class="block"><h2 class="h3">When you order</h2><p class="lede" style="max-width:56ch;margin-top:.75rem">'+esc(ORDER_TIP[A.brew]||ORDER_TIP.none)+'</p></section>'
         + '<p style="margin-top:2.5rem"><a class="btn line" href="/quiz">Retake the quiz</a></p>'
         + '</div>';
-      api('roasters?select=name,slug,location,blurb,styles&active=eq.true&order=name').then(function(rows){ list = rows || []; })
-        .catch(function(){ list = []; failed = true; }).then(drawRoasters);
+      drawRoasters();
       if(!data.saved && savedEmail){ save(savedEmail, savedConsent).then(function(){ data.saved=true; try{ sessionStorage.setItem('bm_match', JSON.stringify(data)); }catch(x){} }).catch(function(){}); }
     }
     root.addEventListener('click', function(e){
@@ -647,6 +646,7 @@
     document.documentElement.classList.add('ready'); /* tells the page the reveal is running */
     var q = document.querySelector('[data-bm-quiz]'); if(q) initQuiz(q);
     var m = document.querySelector('[data-bm-match]'); if(m) initMatch(m);
+    var un = document.querySelector('[data-bm-unsub]'); if(un) initUnsub(un);
     var g = document.querySelector('[data-bm-go]'); if(g) initGo(g);
     var p = document.getElementById('partner-form'); if(p) initPartner(p);
   }
