@@ -1,26 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif" role="img" aria-label="At home: beans go into a coffee machine and a fresh cup of coffee comes out">
-<defs><g id="b"><ellipse rx="7" ry="10.5" fill="#3a2418"/><path d="M0-9Q-3.5 0 0 9" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none"/></g></defs>
-<g fill="none" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<rect x="236" y="28" width="88" height="30" rx="15" stroke="#2b3bff"/>
-<!-- bag -->
-<path d="M44 272 l-6 -86 q30 -12 60 0 l-6 86z" fill="#121212"/><rect x="54" y="214" width="34" height="34" rx="6" fill="#fff" stroke="none"/>
-<!-- machine -->
-<path d="M238 82 h84 l-10 32 h-64z" fill="#fff"/>
-<rect x="222" y="114" width="116" height="158" rx="18" fill="#f1f0ec"/>
-<rect x="240" y="132" width="80" height="28" rx="8" fill="#fff"/>
-<circle cx="250" cy="182" r="6" fill="#2b3bff" stroke="none"/>
-<path d="M270 196 h20 M280 196 v20" />
-<path d="M252 288 h56 l-5 -34 h-46z" fill="#fff"/><path d="M308 262 q14 0 12 12 q-2 10 -14 8"/>
-<path d="M258 238 q-5 -9 0 -18 M280 236 q-5 -9 0 -18" stroke-opacity=".35"/>
-<!-- cup -->
-<path d="M440 232 h72 l-8 44 q-2 8 -10 8 h-36 q-8 0 -10 -8z" fill="#fff"/><path d="M446 240 h60 l-2 14 h-56z" fill="#3a2418" stroke="none"/><path d="M512 242 q20 2 16 18 q-4 12 -20 10"/>
-<path d="M458 216 q-6 -10 0 -20 M476 216 q-6 -10 0 -20 M494 216 q-6 -10 0 -20" stroke="#2b3bff"/>
-<!-- arrows -->
-<path d="M120 232 h66 m-9 -9 l9 9 l-9 9" stroke="#2b3bff"/><path d="M364 232 h46 m-9 -9 l9 9 l-9 9" stroke="#2b3bff"/>
-</g>
-<use href="#b" x="256" y="94" transform="rotate(30 256 94)"/><use href="#b" x="280" y="90" transform="rotate(-40 280 90)"/><use href="#b" x="304" y="96" transform="rotate(75 304 96)"/>
-<use href="#b" x="60" y="176"/><use href="#b" x="78" y="172" transform="rotate(50 78 172)"/><use href="#b" x="71" y="231" transform="rotate(30 71 231)"/>
-<text x="280" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="#2b3bff">At home</text>
-<text x="280" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="#2b3bff">Ready</text>
-<g text-anchor="middle" font-size="14" fill="#121212" font-weight="600" letter-spacing="-.1"><text x="70" y="316">Your beans</text><text x="280" y="316">Fresh beans in</text><text x="476" y="316">Fresh cup out</text></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" role="img" aria-label="At home: ground coffee goes into a cafetière, then a fresh cup"><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#efe3cf" stroke-opacity=".28" stroke-width="1.4"/></pattern><g id="b"><ellipse rx="8" ry="12" fill="#17100b" stroke="#efe3cf" stroke-width="2"/><path d="M0-10Q-4 0 0 10" stroke="#efe3cf" stroke-width="1.8" fill="none"/></g></defs><rect width="560" height="360" fill="#17100b"/>
+<g fill="none" stroke="#efe3cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 296 l-8 -94 q36 -14 72 0 l-8 94z" fill="url(#h)"/><path d="M62 202 q36 14 72 0"/><rect x="82" y="236" width="36" height="36" rx="6" stroke="#6b78ff" fill="#6b78ff" fill-opacity=".25"/>
+<path d="M226 152 q4 -24 48 -24 q44 0 48 24z" fill="#17100b"/><path d="M274 128 V94"/><circle cx="274" cy="86" r="8" fill="#17100b"/>
+<path d="M232 152 V288 q0 8 8 8 h68 q8 0 8 -8 V152"/><path d="M232 206 h84 V288 q0 8 -8 8 h-68 q-8 0 -8 -8z" fill="url(#h)" stroke="none"/><path d="M274 152 V206"/><path d="M236 206 h76" stroke="#6b78ff" stroke-width="4"/>
+<path d="M316 172 h18 q14 0 14 14 v66 q0 14 -14 14 h-18"/><path d="M232 172 l-12 -10 h12"/>
+<path d="M160 250 h30 m-9 -9 l9 9 l-9 9" stroke="#6b78ff" stroke-width="3"/><path d="M370 250 h36 m-9 -9 l9 9 l-9 9" stroke="#6b78ff" stroke-width="3"/>
+<path d="M432 232 h84 l-10 54 q-2 10 -12 10 h-40 q-10 0 -12 -10z" fill="url(#h)"/><path d="M516 244 q24 2 20 22 q-4 14 -22 12"/>
+<path d="M452 216 q-7 -10 0 -20 M474 216 q-7 -10 0 -20 M496 216 q-7 -10 0 -20" stroke="#6b78ff" stroke-width="2.5"/></g>
+<g text-anchor="middle" font-size="18" letter-spacing=".5" fill="#b9a98f"><text x="98" y="334">YOUR COFFEE</text><text x="280" y="334">CAFETIÈRE</text><text x="474" y="334">FRESH CUP</text></g>
+<text x="32" y="48" font-size="18" letter-spacing=".5" fill="#b9a98f">AT HOME</text></svg>

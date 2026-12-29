@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Bean Matcher | Find the coffee you would pick if you had tried them all</title>
-<meta name="description" content="A short taste quiz that matches you to a style of coffee and the independent UK roasters who make it.">
+<meta name="description" content="A free two-minute taste quiz that matches you to a style of coffee. No coffee knowledge needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.thebeanmatcher.co.uk/">
+<meta property="og:title" content="Find the coffee you'd pick if you'd tried them all">
+<meta property="og:description" content="A free two-minute taste quiz. No coffee knowledge needed.">
+<meta property="og:image" content="https://www.thebeanmatcher.co.uk/assets/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cup of coffee from above with a taste chart drawn on its surface">
+<meta name="twitter:card" content="summary_large_image">
 
-<script>document.documentElement.classList.add("js")</script>
+<script>/* Content only hides for the reveal while scripts work. If app.js has not started in 2.5s, show everything. */
+(function(d){d.classList.add("js");setTimeout(function(){if(!d.classList.contains("ready"))d.classList.remove("js")},2500)})(document.documentElement)</script>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/touch-icon.png">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/draft.css">
 
@@ -25,43 +36,44 @@
     <div class="hero-grid">
       <div>
         <h1 class="display rv">Find the coffee you'd pick if you'd tried them all.</h1>
-        <p class="lede rv">Answer a few questions about what you like. We match you to a style of coffee from independent UK roasters, and show you why it fits.</p>
+        <p class="lede rv">Answer a few questions about what you like. We match you to a style of coffee, show you why it fits, and tell you what to look for on the bag.</p>
         <div class="row rv"><a class="btn primary" href="/quiz">Take the quiz</a><a class="btn line" href="#how">How it works</a></div>
-        <p class="fine rv">Free to use. When you buy from a roaster we match you to, we may earn a commission at no extra cost to you. <a href="/how-we-make-money">How we make money</a>.</p>
+        <p class="fine rv">Free to use. No email needed to see your coffee style. If you buy from a roaster through us, we may earn a commission at no extra cost to you. <a href="/how-we-make-money">How we make money</a>.</p>
       </div>
-      <img class="radar hero-img rv" id="radar" src="/assets/img/hero-cup.svg" width="520" height="520" alt="A cup of coffee from above with a taste chart drawn on its surface">
+      <figure class="hero-fig rv"><img class="radar hero-img" id="radar" src="/assets/img/hero-cup.svg" width="520" height="520" alt="A cup of coffee from above with a taste chart drawn on its surface"><figcaption>Your taste, drawn as a picture. Blue is what you like, and the dashed line is the coffee style we match you to.</figcaption></figure>
     </div>
-    <div class="points rv">
-      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>01</small><h3>Independent roasters</h3><p>Beans from independent UK roasters, not big brands.</p></div>
-      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>02</small><h3>Sustainable &amp; ethically sourced</h3><p>Roasters chosen for how their beans are grown and traded.</p></div>
-      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>03</small><h3>Freshly roasted</h3><p>Roasters who roast their own beans, and ship from their own roastery.</p></div>
-      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>04</small><h3>Matched for <b>you</b></h3><p>Picked from your taste profile, not a bestseller list.</p></div>
-    </div>
+    <div class="points-wrap rv"><h2 class="h3">What you get</h2>
+    <div class="points">
+      <div class="pt"><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg><h3>No coffee knowledge needed</h3><p>We ask about food and drink you already know.</p></div>
+      <div class="pt"><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg><h3>Matched to you</h3><p>Picked from your answers, not a bestseller list.</p></div>
+      <div class="pt"><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg><h3>Words to look for</h3><p>Know what to choose on a shelf or online, explained in plain English.</p></div>
+      <div class="pt"><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg><h3>Independent roasters next</h3><p>We're looking for UK roasters who care how their beans are grown and traded.</p></div>
+    </div></div>
   </div>
 </section>
 
-<section class="beanband" aria-labelledby="bb"><div class="wrap"><p class="eyebrow">It all starts with the bean</p><h2 id="bb" class="h2">Same bean, different roaster, completely different cup.</h2><p class="lede">Origin, process and roast change everything. We match your taste to the beans, then to the independent roasters who do them best.</p></div></section>
-
 <section id="how">
   <div class="wrap">
-    <div class="how-head"><h2 class="h2 rv">How it works</h2><p class="lede rv">Four steps between you and coffee chosen for your palate.</p></div>
+    <div class="how-head"><h2 class="h2 rv">How it works</h2><p class="lede rv">Four steps to finding coffee that suits you.</p></div>
     <div class="steps" id="steps"><svg class="path" aria-hidden="true" preserveAspectRatio="none"><path id="steppath" d=""/></svg>
 <div class="rowx step rv"><div class="n">1</div><div class="st-txt"><h3>Take the taste quiz</h3><p>Two minutes, no jargon. Pick an apple, choose a chocolate, tell us what you usually order. You don't need to know anything about coffee.<b>Every answer shapes your match.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-1-quiz.svg" width="560" height="360" alt="Quiz question asking you to pick an apple"></div>
-    <div class="rowx step rv"><div class="n">2</div><div class="st-txt"><h3>See your flavour profile</h3><p>We turn your answers into a simple picture of your taste: how fruity, floral, chocolatey, nutty, zingy and rich you like things.<b>We show you exactly why a style fits, not just what to buy.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-2-profile.svg" width="560" height="360" alt="Taste chart showing a 94% style match"></div>
-    <div class="rowx step rv"><div class="n">3</div><div class="st-txt"><h3>Meet your roasters</h3><p>We show you the independent roasters whose beans fit your profile, and what makes each one worth a look.<b>Ranked by how well they fit your taste.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-3-roaster.svg" width="560" height="360" alt="Inside an independent roastery with a drum roaster and sacks of green beans"></div>
-    <div class="rowx step rv"><div class="n">4</div><div class="st-txt"><h3>Buy direct from the roaster</h3><p>Click through to the roaster's own site, pick your bag and order. They handle delivery, subscriptions and returns.<b>We may earn a commission, at no extra cost to you.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-4-parcel.svg" width="560" height="360" alt="Beans poured into a coffee machine at home, a fresh cup coming out"></div>
+    <div class="rowx step rv"><div class="n">2</div><div class="st-txt"><h3>See your flavour profile</h3><p>We turn your answers into a simple picture of your taste: how fruity, floral, chocolatey, nutty, zingy and rich you like things.<b>We show you exactly why a style fits, not just what to buy.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-2-profile.svg" width="560" height="360" alt="Example taste chart showing a 94% style match"></div>
+    <div class="rowx step rv"><div class="n">3</div><div class="st-txt"><h3>Meet roasters as they join</h3><p>We're signing up independent UK roasters now. As they join, your results will show the ones whose coffee suits your style.<b>Until then, you'll know what to look for on any bag.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-3-roaster.svg" width="560" height="360" alt="Inside an independent roastery with a drum roaster and sacks of green beans"></div>
+    <div class="rowx step rv"><div class="n">4</div><div class="st-txt"><h3>Buy direct from the roaster</h3><p>When a roaster suits you, click through to their own site, pick your bag and order. They handle delivery, subscriptions and returns.<b>You pay the roaster's own price. We add nothing to it.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-4-parcel.svg" width="560" height="360" alt="Ground coffee going into a cafetière at home, then a fresh cup"></div>
 </div>
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
+<section class="beanband" aria-labelledby="bb"><div class="wrap"><h2 id="bb" class="h2">Same bean, different roaster, completely different cup.</h2><p class="lede">Roasted for less time, coffee can taste fresh and fruity. Roasted for longer, it turns rich and chocolatey. So the right roaster matters as much as the right bean.</p></div></section>
+
+<section id="faq">
   <div class="wrap">
     <h2 class="h2 rv" style="margin-bottom:2.5rem">Questions</h2>
     <div class="faq rv">
-      <details><summary>Do I buy coffee from you?</summary><p>No. We match you, then you buy directly from the roaster on their own website. They handle your order, delivery, any subscription and returns.</p></details>
-      <details><summary>How do you make money?</summary><p>Some links to roasters are affiliate links. If you buy after clicking through from us, the roaster may pay us a commission. It never changes the price you pay. <a href="/how-we-make-money" style="text-decoration:underline">Read more</a>.</p></details>
-      <details><summary>How fresh is the coffee?</summary><p>We partner with independent roasters who roast their own beans. Each ships from its own roastery, so check their site for roast dates before you order.</p></details>
-      <details><summary>What happens to my email?</summary><p>We save your taste profile and email you your matches, plus the odd note on tasting better coffee. You can unsubscribe at any time. See our <a href="/privacy" style="text-decoration:underline">privacy policy</a>.</p></details>
+      <details><summary>Do I buy coffee from you?</summary><p>No. We're still signing up roasters. Once they join, you'll buy directly from them on their own websites, and they'll handle your order, delivery, any subscription and returns.</p></details>
+      <details><summary>How do you make money?</summary><p>Some links to roasters will be affiliate links. If you buy after clicking through from us, the roaster may pay us a commission. It never changes the price you pay. <a href="/how-we-make-money" style="text-decoration:underline">Read more</a>.</p></details>
+      <details><summary>How fresh is the coffee?</summary><p>That will depend on the roaster you choose. We're looking for independent roasters who roast their own beans, and you can check their site for roast dates before you order.</p></details>
+      <details><summary>What happens to my email?</summary><p>You don't need one to see your coffee style. If you choose to add it, we save it with your taste profile, so we can show you roasters for your style and tell you when they join, plus the odd coffee tip. We're still setting up our emails, so you won't hear from us straight away. You can unsubscribe at any time. See our <a href="/privacy" style="text-decoration:underline">privacy policy</a>.</p></details>
     </div>
   </div>
 </section>
@@ -69,7 +81,7 @@
 <section class="dark">
   <div class="wrap">
     <h2 class="h2 rv" style="max-width:14ch">Two minutes. Free.</h2>
-    <p class="lede rv">Take the taste quiz and see which independent roasters suit you.</p>
+    <p class="lede rv">Take the taste quiz and find out which style of coffee suits you.</p>
     <a class="btn primary rv" href="/quiz">Take the quiz</a>
   </div>
 </section>
@@ -95,7 +107,7 @@ addEventListener('resize',build);setTimeout(build,1000);addEventListener('load',
 </main>
 <footer><div class="wrap">
   <div class="fcols">
-    <div><h4>Bean Matcher</h4><p style="max-width:30ch">Independent, sustainable roasters, matched to your taste.</p></div>
+    <div><h4>Bean Matcher</h4><p style="max-width:30ch">Coffee matched to your taste. No coffee knowledge needed.</p></div>
     <div><h4>Explore</h4><a href="/quiz">The quiz</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="/how-we-make-money">How we make money</a></div>
     <div><h4>Roasters</h4><a href="/partner">Partner with us</a></div>
     <div><h4>Get in touch</h4><a href="mailto:lawrence@thebeanmatcher.co.uk">lawrence@thebeanmatcher.co.uk</a></div>

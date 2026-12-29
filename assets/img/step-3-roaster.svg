@@ -1,26 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif" role="img" aria-label="An independent roastery: green beans go into a roasting machine and come out as freshly roasted coffee in a bag">
-<defs><g id="b"><ellipse rx="7" ry="10.5" fill="#3a2418"/><path d="M0-9Q-3.5 0 0 9" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none"/></g>
-<g id="g"><ellipse rx="7" ry="10.5" fill="#cfd3c4" stroke="#121212" stroke-width="2"/><path d="M0-9Q-3.5 0 0 9" stroke="#121212" stroke-width="1.6" fill="none"/></g></defs>
-<g fill="none" stroke="#121212" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<!-- pill -->
-<rect x="196" y="28" width="168" height="30" rx="15" stroke="#2b3bff"/>
-<!-- sack -->
-<path d="M44 272 q-4 -62 10 -78 q26 -10 52 0 q14 16 10 78z" fill="#f1f0ec"/><path d="M54 194 q26 8 52 0"/>
-<!-- roaster -->
-<path d="M246 84 h68 l-10 32 h-48z" fill="#f1f0ec"/>
-<rect x="226" y="116" width="108" height="156" rx="16" fill="#f1f0ec"/>
-<circle cx="280" cy="192" r="38" fill="#fff"/><circle cx="280" cy="192" r="28" fill="#2b3bff" stroke="none"/>
-<path d="M246 288 v-16 M314 288 v-16"/>
-<path d="M262 70 q-8 -10 0 -20 M282 70 q-8 -10 0 -20" stroke-opacity=".35"/>
-<!-- bag -->
-<path d="M436 272 l-6 -86 q30 -12 60 0 l-6 86z" fill="#121212"/>
-<rect x="446" y="214" width="34" height="34" rx="6" fill="#fff" stroke="none"/>
-<!-- arrows -->
-<path d="M140 232 h58 m-9 -9 l9 9 l-9 9" stroke="#2b3bff"/><path d="M362 232 h58 m-9 -9 l9 9 l-9 9" stroke="#2b3bff"/>
-</g>
-<use href="#g" x="66" y="188"/><use href="#g" x="86" y="184" transform="rotate(30 86 184)"/><use href="#g" x="96" y="192"/>
-<use href="#b" x="268" y="196" transform="rotate(30 268 196)"/><use href="#b" x="286" y="204" transform="rotate(-40 286 204)"/><use href="#b" x="292" y="184" transform="rotate(70 292 184)"/>
-<use href="#b" x="456" y="180"/><use href="#b" x="474" y="178" transform="rotate(50 474 178)"/><use href="#b" x="463" y="231" transform="rotate(30 463 231)"/>
-<text x="280" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="#2b3bff">Independent roastery</text>
-<g text-anchor="middle" font-size="14" fill="#121212" font-weight="600" letter-spacing="-.1"><text x="80" y="316">Green beans</text><text x="280" y="316">Roasted in small batches</text><text x="460" y="316">Fresh roasted</text></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" role="img" aria-label="A roastery: green beans in a sack, a drum roaster, and a bag of freshly roasted coffee"><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#efe3cf" stroke-opacity=".28" stroke-width="1.4"/></pattern><g id="b"><ellipse rx="8" ry="12" fill="#17100b" stroke="#efe3cf" stroke-width="2"/><path d="M0-10Q-4 0 0 10" stroke="#efe3cf" stroke-width="1.8" fill="none"/></g></defs><rect width="560" height="360" fill="#17100b"/>
+<g fill="none" stroke="#efe3cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 296 q-6 -70 12 -88 q30 -12 60 0 q18 18 12 88z" fill="url(#h)"/><path d="M72 208 q30 10 60 0"/>
+<path d="M240 100 h80 l-12 38 h-56z" fill="url(#h)"/><path d="M280 100 V60 h30" /><path d="M280 50 q-8 -8 0 -16 M296 50 q-8 -8 0 -16" stroke-opacity=".4"/>
+<rect x="222" y="138" width="116" height="158" rx="14" fill="url(#h)"/><rect x="222" y="138" width="116" height="22" rx="14" fill="#6b78ff" stroke="none"/>
+<circle cx="280" cy="222" r="42" fill="#17100b"/><circle cx="280" cy="222" r="32" stroke="#6b78ff" stroke-width="3"/>
+<path d="M240 296 v14 M320 296 v14"/>
+<path d="M446 296 l-8 -94 q36 -14 72 0 l-8 94z" fill="#17100b"/><path d="M438 202 q36 14 72 0"/><rect x="456" y="230" width="36" height="36" rx="6" fill="#6b78ff" fill-opacity=".25" stroke="#6b78ff"/>
+<path d="M156 250 h48 m-9 -9 l9 9 l-9 9" stroke="#6b78ff" stroke-width="3"/><path d="M360 250 h48 m-9 -9 l9 9 l-9 9" stroke="#6b78ff" stroke-width="3"/></g>
+<use href="#b" x="268" y="226" transform="rotate(30 268 226)"/><use href="#b" x="290" y="232" transform="rotate(-40 290 232)"/><use href="#b" x="292" y="212" transform="rotate(70 292 212)"/>
+<use href="#b" x="474" y="190" transform="rotate(20 474 190)"/><use href="#b" x="96" y="200" transform="rotate(30 96 200)"/>
+<g text-anchor="middle" font-size="18" letter-spacing=".5" fill="#b9a98f"><text x="96" y="334">GREEN BEANS</text><text x="280" y="334">ROASTING DRUM</text><text x="474" y="334">FRESH BAG</text></g>
+<text x="32" y="48" font-size="18" letter-spacing=".5" fill="#b9a98f">THE ROASTERY</text></svg>

@@ -453,7 +453,10 @@
     });
   }
   function rpc(fn, args){ return api('rpc/' + fn, { method:'POST', body: args }); }
-  var CONSENT_TEXT = 'I agree to The Bean Matcher saving my taste profile and emailing me my matches and occasional coffee tips. I can unsubscribe at any time.';
+  var CONSENT_TEXT = 'I agree to The Bean Matcher saving my taste profile with my email, and emailing me about roasters that suit it and occasional coffee tips. I can unsubscribe at any time.';
+  /* Wording ticked by anyone who signed up before the partial gate. Kept so
+     a retake never records them as agreeing to words they did not see. */
+  var OLD_CONSENT_TEXT = 'I agree to The Bean Matcher saving my taste profile and emailing me my matches and occasional coffee tips. I can unsubscribe at any time.';
 
   /* ============ Match page ============ */
   function initMatch(root){
@@ -465,52 +468,59 @@
     }
     var A = data.answers, u = userRadar(A), best = styleBest(A), s = STYLES[best.index];
     var arch = archetype(u), src = bmSource();
-    var unlocked = false, savedEmail = '';
-    try { unlocked = localStorage.getItem('bm_unlocked') === '1'; savedEmail = localStorage.getItem('bm_email') || ''; } catch(err){}
+    var unlocked = false, savedEmail = '', savedConsent = '', justSaved = '', list = null, failed = false;
+    try { unlocked = localStorage.getItem('bm_unlocked') === '1'; savedEmail = localStorage.getItem('bm_email') || ''; savedConsent = localStorage.getItem('bm_consent') || OLD_CONSENT_TEXT; } catch(err){}
 
-    function save(email){
-      return rpc('submit_signup', { p_email: email, p_consent: true, p_consent_text: CONSENT_TEXT, p_answers: A, p_profile: arch, p_source: src.source });
+    function save(email, consent){
+      return rpc('submit_signup', { p_email: email, p_consent: true, p_consent_text: consent, p_answers: A, p_profile: arch, p_source: src.source });
     }
 
-    function gate(){
-      var blur = esc(s.name);
-      root.innerHTML =
-        '<div class="narrow center rv in">'
-        + '<h1 class="h2">Your taste profile is ready.</h1>'
-        + '<p class="pct"><b>'+best.score+'%</b> match to your ideal coffee style</p>'
-        + '<p class="blur" aria-hidden="true">'+blur+'</p>'
-        + '<ul class="ticks"><li>The <b>style of coffee</b> you are matched to</li><li>A <b>picture of your taste</b></li><li>The <b>independent roasters</b> who make it</li><li><b>What to choose</b> when you order</li></ul>'
+    /* Partial gate: the style, taste picture, reasons and buying tips are always
+       free. An email is only asked for to see roasters, or to hear when they join. */
+    function signup(n){
+      var some = n > 0;
+      return '<section class="block"><div class="signup">'
+        + '<h2 class="h3">'+(some ? (n === 1 ? 'We have a roaster for your style' : 'We have '+n+' roasters for your style') : 'Want to know when roasters for your style join?')+'</h2>'
+        + '<p>'+(some ? 'Add your email to see who they are. We will also save your taste profile.' : 'We are signing up independent UK roasters now. Add your email and we will tell you when one suits your taste. Everything else on this page is yours either way.')+'</p>'
         + '<form id="gate" class="gate-form" novalidate>'
         +   '<input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">'
-        +   '<input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">'
+        +   '<label class="gate-label" for="gate-email">Email address</label>'
+        +   '<input type="email" id="gate-email" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="gate-err">'
         +   '<label class="consent"><input type="checkbox" name="consent" required><span>'+esc(CONSENT_TEXT)+' <a href="/privacy">Privacy policy</a>.</span></label>'
-        +   '<button class="btn primary" type="submit">Show my matches</button>'
+        +   '<button class="btn primary" type="submit">'+(some ? 'Show my roasters' : 'Tell me when they join')+'</button>'
         +   '<p class="err" id="gate-err" aria-live="polite"></p>'
-        + '</form></div>';
+        + '</form></div></section>';
+    }
+    function bindSignup(label){
       var form = document.getElementById('gate'), err = document.getElementById('gate-err');
+      if(!form) return;
       form.addEventListener('submit', function(e){
         e.preventDefault(); err.textContent='';
         var email = form.email.value.trim();
-        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='Please enter a valid email address.'; form.email.focus(); return; }
-        if(!form.consent.checked){ err.textContent='Please tick the box so we can save your profile and send your matches.'; return; }
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='Please enter a valid email address, like you@example.com.'; form.email.focus(); return; }
+        if(!form.consent.checked){ err.textContent='Please tick the box so we can save your profile and email you.'; form.consent.focus(); return; }
         var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'One moment...';
         var done = function(){
-          try { localStorage.setItem('bm_unlocked','1'); localStorage.setItem('bm_email', email); } catch(x){}
+          try { localStorage.setItem('bm_unlocked','1'); localStorage.setItem('bm_email', email); localStorage.setItem('bm_consent', CONSENT_TEXT); } catch(x){}
           data.saved = true; try { sessionStorage.setItem('bm_match', JSON.stringify(data)); } catch(x){}
           bmTrack('signup', { source: src.source, medium: src.medium, campaign: src.campaign });
-          results();
+          unlocked = true; savedEmail = email; savedConsent = CONSENT_TEXT; justSaved = email;
+          drawRoasters();
+          var h = document.getElementById('roasters-head'); if(h) h.focus();
         };
         if(form.company.value){ done(); return; }
-        save(email).then(done).catch(function(){ btn.disabled=false; btn.textContent='Show my matches'; err.textContent='Something went wrong saving that. Please try again.'; });
+        save(email, CONSENT_TEXT).then(done).catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent='That did not save. Please check your connection and try again.'; });
       });
     }
 
-    function roasterCards(list){
-      var mine = list.filter(function(x){ return (x.styles||[]).indexOf(best.index+1) >= 0; });
-      var head = '<section class="block"><h2 class="h3">Roasters for your profile</h2>';
+    function roasterCards(mine){
+      var head = '<section class="block"><h2 class="h3" id="roasters-head" tabindex="-1">';
       if(!mine.length){
-        return head + '<p class="lede" style="max-width:56ch;margin-top:.75rem">We are signing independent roasters for your style right now. Your taste profile is saved, and we will email you as soon as your matches are live.</p></section>';
+        return head + (justSaved ? 'Thanks, you are on the list.' : 'You are on the list.') + '</h2><p class="lede" style="max-width:56ch;margin-top:.75rem">'
+          + (failed ? 'We could not check for roasters just now. Refresh the page to try again.' : 'We are signing up independent roasters now.'+(justSaved ? ' We have saved '+esc(justSaved)+' with your taste profile, so we can tell you when one suits your style.' : ' Your taste profile is saved, so we can tell you when one suits your style.'))
+          + '</p></section>';
       }
+      head += 'Roasters for your style</h2>';
       return head + '<div class="cards">' + mine.map(function(x){
         return '<div class="rcard"><h3>'+esc(x.name)+'</h3>'
           + (x.location ? '<div class="loc">'+esc(x.location)+'</div>' : '')
@@ -518,6 +528,13 @@
           + '<a class="btn primary" href="/go?r='+encodeURIComponent(x.slug)+'&s='+encodeURIComponent(src.source)+'" target="_blank" rel="sponsored noopener" data-roaster="'+esc(x.name)+'">View at '+esc(x.name)+' &rarr;</a></div>';
       }).join('') + '</div>'
       + '<p class="fine">You will buy directly from the roaster. We may earn a commission if you do, at no extra cost to you. <a href="/how-we-make-money">How we make money</a>.</p></section>';
+    }
+    function drawRoasters(){
+      var holder = document.getElementById('roasters');
+      var mine = (list||[]).filter(function(x){ return (x.styles||[]).indexOf(best.index+1) >= 0; });
+      if(unlocked){ holder.innerHTML = roasterCards(mine); return; }
+      holder.innerHTML = signup(mine.length);
+      bindSignup(mine.length ? 'Show my roasters' : 'Tell me when they join');
     }
 
     function results(){
@@ -531,22 +548,21 @@
         +     '<p class="lede">'+esc(s.story)+'</p>'
         +     '<div class="chips">'+s.notes.map(function(n){ return '<span>'+esc(n)+'</span>'; }).join('')+'</div>'
         +   '</div></div>'
-        + '<div id="roasters"><section class="block"><p class="lede">Finding roasters...</p></section></div>'
         + '<section class="block"><h2 class="h3">Why we picked this for you</h2><ul class="reasons">'+reasons.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('')+'</ul></section>'
+        + '<div id="roasters"><section class="block"><p class="lede">Finding roasters...</p></section></div>'
         + '<section class="block"><h2 class="h3">What to look for on the bag</h2><p class="lede" style="margin-top:.75rem">Coffee bags can be confusing. These are the words to spot.</p><dl class="bagwords">'+s.bag.map(function(b){ return '<div><dt>'+esc(b[0])+'</dt><dd>'+esc(b[1])+'</dd></div>'; }).join('')+'</dl></section>'
         + '<section class="block"><h2 class="h3">When you order</h2><p class="lede" style="max-width:56ch;margin-top:.75rem">'+esc(ORDER_TIP[A.brew]||ORDER_TIP.none)+'</p></section>'
         + '<p style="margin-top:2.5rem"><a class="btn line" href="/quiz">Retake the quiz</a></p>'
         + '</div>';
-      var holder = document.getElementById('roasters');
-      api('roasters?select=name,slug,location,blurb,styles&active=eq.true&order=name').then(function(list){ holder.innerHTML = roasterCards(list||[]); })
-        .catch(function(){ holder.innerHTML = roasterCards([]); });
-      if(!data.saved && savedEmail){ save(savedEmail).then(function(){ data.saved=true; try{ sessionStorage.setItem('bm_match', JSON.stringify(data)); }catch(x){} }).catch(function(){}); }
+      api('roasters?select=name,slug,location,blurb,styles&active=eq.true&order=name').then(function(rows){ list = rows || []; })
+        .catch(function(){ list = []; failed = true; }).then(drawRoasters);
+      if(!data.saved && savedEmail){ save(savedEmail, savedConsent).then(function(){ data.saved=true; try{ sessionStorage.setItem('bm_match', JSON.stringify(data)); }catch(x){} }).catch(function(){}); }
     }
     root.addEventListener('click', function(e){
       var a = e.target.closest('[data-roaster]');
       if(a) bmTrack('roaster_click', { roaster: a.getAttribute('data-roaster'), source: src.source });
     });
-    if(unlocked) results(); else gate();
+    results();
   }
 
   /* ============ /go redirect (logs the click, then forwards) ============ */
@@ -574,9 +590,28 @@
   }
 
   /* ============ Nav: sliding highlight ============ */
+  /* Phone menu: adds a button that opens the same links as a panel. */
+  function initMenu(links){
+    var bar = links.parentNode, btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'menu-btn';
+    btn.setAttribute('aria-controls','links');
+    btn.innerHTML = '<svg class="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8H20M4 16H20"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>';
+    function set(open){
+      links.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    set(false);
+    bar.insertBefore(btn, links);
+    btn.addEventListener('click', function(){ set(!links.classList.contains('open')); });
+    links.addEventListener('click', function(e){ if(e.target.closest('a')) set(false); });
+    document.addEventListener('click', function(e){ if(!bar.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && links.classList.contains('open')){ set(false); btn.focus(); } });
+  }
   function initNav(){
     var links = document.getElementById('links'), ind = document.getElementById('ind');
     if(!links || !ind) return;
+    initMenu(links);
     var anchors = [].slice.call(links.querySelectorAll('a')), current = null;
     var path = location.pathname.replace(/\/$/, '') || '/';
     function move(a){
@@ -609,6 +644,7 @@
 
   function boot(){
     initNav(); initReveal();
+    document.documentElement.classList.add('ready'); /* tells the page the reveal is running */
     var q = document.querySelector('[data-bm-quiz]'); if(q) initQuiz(q);
     var m = document.querySelector('[data-bm-match]'); if(m) initMatch(m);
     var g = document.querySelector('[data-bm-go]'); if(g) initGo(g);
