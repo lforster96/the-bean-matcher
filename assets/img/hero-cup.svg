@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="A cup of coffee seen from above, with a taste chart drawn on the surface">
+  <defs>
+    <radialGradient id="cof" cx="45%" cy="40%" r="75%"><stop offset="0" stop-color="#4a2c1d"/><stop offset="1" stop-color="#1f120b"/></radialGradient>
+    <g id="bean"><ellipse rx="15" ry="23" fill="#3a2418"/><ellipse rx="15" ry="23" fill="none" stroke="#5a3a28" stroke-width="2" opacity=".6"/><path d="M0 -21 Q-7 0 0 21" stroke="#150c07" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  </defs>
+  <circle cx="260" cy="262" r="238" fill="#121212" opacity=".07"/>
+  <circle cx="260" cy="260" r="235" fill="#ffffff"/>
+  <circle cx="260" cy="260" r="214" fill="none" stroke="#121212" stroke-opacity=".09" stroke-width="2"/>
+  <rect x="416" y="236" width="82" height="52" rx="26" fill="#f4efe6" stroke="#121212" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="260" cy="260" r="176" fill="#f4efe6" stroke="#121212" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="260" cy="260" r="150" fill="url(#cof)"/>
+  <path d="M146 205 A125 125 0 0 1 238 140" stroke="#ffffff" stroke-opacity=".16" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.2">
+    <polygon points="260,140 363.9,200 363.9,320 260,380 156.1,320 156.1,200"/>
+    <polygon points="260,180 329.3,220 329.3,300 260,340 190.7,300 190.7,220"/>
+    <polygon points="260,220 294.6,240 294.6,280 260,300 225.4,280 225.4,240"/>
+    <path d="M260 140V380M156.1 200L363.9 320M363.9 200L156.1 320"/>
+  </g>
+  <polygon points="260,152 332.7,218 301.6,284 260,332 176.9,308 208,230" fill="#2b3bff" fill-opacity=".55" stroke="#9aa3ff" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="260,188 343.1,212 332.7,302 260,320 192.5,299 171.7,209" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+  <g fill="#2b3bff" stroke="#ffffff" stroke-width="2"><circle cx="260" cy="152" r="5"/><circle cx="332.7" cy="218" r="5"/><circle cx="301.6" cy="284" r="5"/><circle cx="260" cy="332" r="5"/><circle cx="176.9" cy="308" r="5"/><circle cx="208" cy="230" r="5"/></g>
+  <use href="#bean" transform="translate(98 430) rotate(32)"/>
+  <use href="#bean" transform="translate(142 466) rotate(-18)"/>
+  <use href="#bean" transform="translate(420 440) rotate(62)"/>
+  <use href="#bean" transform="translate(436 92) rotate(108)"/>
+  <use href="#bean" transform="translate(86 112) rotate(-35)"/>
+</svg>

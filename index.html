@@ -6,7 +6,9 @@
 <title>The Bean Matcher | Find the coffee you would pick if you had tried them all</title>
 <meta name="description" content="A short taste quiz that matches you to a style of coffee and the independent UK roasters who make it.">
 
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/draft.css">
 
 </head>
 <body>
@@ -27,29 +29,28 @@
         <div class="row rv"><a class="btn primary" href="/quiz">Take the quiz</a><a class="btn line" href="#how">How it works</a></div>
         <p class="fine rv">Free to use. When you buy from a roaster we match you to, we may earn a commission at no extra cost to you. <a href="/how-we-make-money">How we make money</a>.</p>
       </div>
-      <svg class="radar rv" id="radar" style="overflow:visible" viewBox="0 0 320 300" aria-label="Example flavour profile radar" role="img">
-        <g fill="none" stroke="rgba(18,18,18,.18)"><polygon points="160,24 262,82 262,198 160,256 58,198 58,82"/><polygon points="160,81 213,111 213,171 160,201 107,171 107,111"/><line x1="160" y1="24" x2="160" y2="256"/><line x1="58" y1="82" x2="262" y2="198"/><line x1="262" y1="82" x2="58" y2="198"/></g>
-        <polygon points="160,40 250,92 238,186 164,232 84,176 96,92" fill="rgba(43,59,255,.14)" stroke="#2b3bff" stroke-width="2"/>
-        <polygon points="160,62 232,100 246,176 160,246 102,200 78,104" fill="none" stroke="#121212" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <g font-size="12" fill="#6c6c67" text-anchor="middle"><text x="160" y="14">Fruity</text><text x="286" y="82">Floral</text><text x="286" y="212">Chocolatey</text><text x="160" y="276">Nutty</text><text x="32" y="212">Zingy</text><text x="34" y="82">Rich</text></g>
-      </svg>
+      <img class="radar hero-img rv" id="radar" src="/assets/img/hero-cup.svg" width="520" height="520" alt="A cup of coffee from above with a taste chart drawn on its surface">
     </div>
     <div class="points rv">
-      <div class="pt"><small>01</small><h3>Independent roasters</h3><p>Beans from independent UK roasters, not big brands.</p></div>
-      <div class="pt"><small>02</small><h3>Sustainable &amp; ethically sourced</h3><p>Roasters chosen for how their beans are grown and traded.</p></div>
-      <div class="pt"><small>03</small><h3>Freshly roasted</h3><p>Roasters who roast their own beans, and ship from their own roastery.</p></div>
-      <div class="pt"><small>04</small><h3>Matched for <b>you</b></h3><p>Picked from your taste profile, not a bestseller list.</p></div>
+      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>01</small><h3>Independent roasters</h3><p>Beans from independent UK roasters, not big brands.</p></div>
+      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>02</small><h3>Sustainable &amp; ethically sourced</h3><p>Roasters chosen for how their beans are grown and traded.</p></div>
+      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>03</small><h3>Freshly roasted</h3><p>Roasters who roast their own beans, and ship from their own roastery.</p></div>
+      <div class="pt"><small><svg class="bn" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="#3a2418"/><path d="M8.5 4.5 Q14 12 15.5 19.5" stroke="#f1f0ec" stroke-width="1.6" fill="none"/></svg>04</small><h3>Matched for <b>you</b></h3><p>Picked from your taste profile, not a bestseller list.</p></div>
     </div>
   </div>
 </section>
 
+<section class="beanband" aria-labelledby="bb"><div class="wrap"><p class="eyebrow">It all starts with the bean</p><h2 id="bb" class="h2">Same bean, different roaster, completely different cup.</h2><p class="lede">Origin, process and roast change everything. We match your taste to the beans, then to the independent roasters who do them best.</p></div></section>
+
 <section id="how">
   <div class="wrap">
     <div class="how-head"><h2 class="h2 rv">How it works</h2><p class="lede rv">Four steps between you and coffee chosen for your palate.</p></div>
-    <div class="rowx rv"><div class="n">1</div><h3>Take the taste quiz</h3><p>Two minutes, no jargon. Pick an apple, choose a chocolate, tell us what you usually order. You don't need to know anything about coffee.<b>Every answer shapes your match.</b></p></div>
-    <div class="rowx rv"><div class="n">2</div><h3>See your flavour profile</h3><p>We turn your answers into a simple picture of your taste: how fruity, floral, chocolatey, nutty, zingy and rich you like things.<b>We show you exactly why a style fits, not just what to buy.</b></p></div>
-    <div class="rowx rv"><div class="n">3</div><h3>Meet your roasters</h3><p>We show you the independent roasters whose beans fit your profile, and what makes each one worth a look.<b>Ranked by how well they fit your taste.</b></p></div>
-    <div class="rowx rv"><div class="n">4</div><h3>Buy direct from the roaster</h3><p>Click through to the roaster's own site, pick your bag and order. They handle delivery, subscriptions and returns.<b>We may earn a commission, at no extra cost to you.</b></p></div>
+    <div class="steps" id="steps"><svg class="path" aria-hidden="true" preserveAspectRatio="none"><path id="steppath" d=""/></svg>
+<div class="rowx step rv"><div class="n">1</div><div class="st-txt"><h3>Take the taste quiz</h3><p>Two minutes, no jargon. Pick an apple, choose a chocolate, tell us what you usually order. You don't need to know anything about coffee.<b>Every answer shapes your match.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-1-quiz.svg" width="560" height="360" alt="Quiz question asking you to pick an apple"></div>
+    <div class="rowx step rv"><div class="n">2</div><div class="st-txt"><h3>See your flavour profile</h3><p>We turn your answers into a simple picture of your taste: how fruity, floral, chocolatey, nutty, zingy and rich you like things.<b>We show you exactly why a style fits, not just what to buy.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-2-profile.svg" width="560" height="360" alt="Taste chart showing a 94% style match"></div>
+    <div class="rowx step rv"><div class="n">3</div><div class="st-txt"><h3>Meet your roasters</h3><p>We show you the independent roasters whose beans fit your profile, and what makes each one worth a look.<b>Ranked by how well they fit your taste.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-3-roaster.svg" width="560" height="360" alt="Inside an independent roastery with a drum roaster and sacks of green beans"></div>
+    <div class="rowx step rv"><div class="n">4</div><div class="st-txt"><h3>Buy direct from the roaster</h3><p>Click through to the roaster's own site, pick your bag and order. They handle delivery, subscriptions and returns.<b>We may earn a commission, at no extra cost to you.</b></p></div><img class="st-img" loading="lazy" src="/assets/img/step-4-parcel.svg" width="560" height="360" alt="Beans poured into a coffee machine at home, a fresh cup coming out"></div>
+</div>
   </div>
 </section>
 
@@ -76,6 +77,20 @@
 (function(){var r=document.getElementById('radar');if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 r.addEventListener('pointermove',function(e){var b=r.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;r.style.transform='translate('+x*10+'px,'+y*8+'px) rotate('+x*3+'deg)'});
 r.addEventListener('pointerleave',function(){r.style.transform=''})})();
+</script>
+<script>
+(function(){var box=document.getElementById('steps'),p=document.getElementById('steppath');if(!box||!p)return;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,len=0,ticking=false;
+function pos(el){var x=0,y=0;while(el&&el!==box){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]}
+function build(){var ns=box.querySelectorAll('.n');if(ns.length<2)return;var b=box.getBoundingClientRect(),pts=[];
+ns.forEach(function(n){var o=pos(n);pts.push([o[0]+n.offsetWidth/2,o[1]+n.offsetHeight/2])});
+p.parentNode.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+var d='M'+pts[0][0]+' '+pts[0][1];for(var i=1;i<pts.length;i++){var a=pts[i-1],c=pts[i],m=(a[1]+c[1])/2;d+=' C'+a[0]+' '+m+' '+c[0]+' '+m+' '+c[0]+' '+c[1]}
+p.setAttribute('d',d);len=p.getTotalLength();p.style.strokeDasharray=len;update()}
+function update(){ticking=false;if(!len)return;if(rm){p.style.strokeDashoffset=0;return}
+var b=box.getBoundingClientRect(),prog=(innerHeight*.6-b.top)/b.height;prog=Math.max(0,Math.min(1,prog));p.style.strokeDashoffset=len*(1-prog)}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',build);setTimeout(build,1000);addEventListener('load',build);build()})();
 </script>
 </main>
 <footer><div class="wrap">

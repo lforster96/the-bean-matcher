@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif" role="img" aria-label="A quiz question: pick an apple">
+  <text x="30" y="34" font-size="13" fill="#6c6c67" font-weight="500">Question 4 of 8</text>
+  <rect x="30" y="46" width="500" height="4" rx="2" fill="#121212" fill-opacity=".08"/><rect x="30" y="46" width="250" height="4" rx="2" fill="#2b3bff"/>
+  <text x="30" y="96" font-size="28" font-weight="700" fill="#121212" letter-spacing="-.7">Pick an apple.</text>
+  <rect x="30" y="122" width="155" height="206" rx="16" fill="#f1f0ec"/>
+  <rect x="203" y="122" width="155" height="206" rx="16" fill="#2b3bff" fill-opacity=".08" stroke="#2b3bff" stroke-width="2"/>
+  <rect x="376" y="122" width="155" height="206" rx="16" fill="#f1f0ec"/>
+  <g stroke="#3a2f25" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <g transform="translate(59.5 142) scale(1.5)"><path d="M32 22 C22 14 12 21 13 34 C14 46 23 55 32 50 C41 55 50 46 51 34 C52 21 42 14 32 22 z" fill="#8cc152"/><path d="M32 22 Q32 14 37 10"/></g>
+    <g transform="translate(232.5 142) scale(1.5)"><path d="M32 22 C22 14 12 21 13 34 C14 46 23 55 32 50 C41 55 50 46 51 34 C52 21 42 14 32 22 z" fill="#ec7a86"/><path d="M32 22 Q32 14 37 10"/></g>
+    <g transform="translate(405.5 142) scale(1.5)"><path d="M32 22 C22 14 12 21 13 34 C14 46 23 55 32 50 C41 55 50 46 51 34 C52 21 42 14 32 22 z" fill="#cf3b34"/><path d="M32 22 Q32 14 37 10"/></g>
+  </g>
+  <g text-anchor="middle" fill="#121212">
+    <text x="107.5" y="274" font-size="14" font-weight="600">Sharp and green</text><text x="107.5" y="294" font-size="12" fill="#6c6c67">Like a Granny Smith</text>
+    <text x="280.5" y="274" font-size="14" font-weight="600">Crisp, with a little tang</text><text x="280.5" y="294" font-size="12" fill="#6c6c67">Like a Pink Lady</text>
+    <text x="453.5" y="274" font-size="14" font-weight="600">Soft and sweet</text><text x="453.5" y="294" font-size="12" fill="#6c6c67">Like a Gala</text>
+  </g>
+</svg>

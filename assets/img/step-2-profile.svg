@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif" role="img" aria-label="A taste chart with six axes: fruity, floral, chocolatey, nutty, zingy and rich">
+  <g fill="none" stroke="#121212" stroke-opacity=".16">
+    <polygon points="280,65 383.9,125 383.9,245 280,305 176.1,245 176.1,125"/>
+    <polygon points="280,105 349.3,145 349.3,225 280,265 210.7,225 210.7,145"/>
+    <polygon points="280,145 314.6,165 314.6,205 280,225 245.4,205 245.4,165"/>
+    <path d="M280 65V305M176.1 125L383.9 245M383.9 125L176.1 245"/>
+  </g>
+  <polygon points="280,77 363.1,137 306,200 280,209 191.7,236 243.6,164" fill="#2b3bff" fill-opacity=".16" stroke="#2b3bff" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="280,74.6 368.3,134 298.7,195.8 280,199.4 186.5,239 246.7,165.8" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+  <g font-size="13" fill="#6c6c67" font-weight="500">
+    <text x="280" y="44" text-anchor="middle">Fruity</text>
+    <text x="404" y="119">Floral</text>
+    <text x="404" y="262">Chocolatey</text>
+    <text x="280" y="332" text-anchor="middle">Nutty</text>
+    <text x="156" y="262" text-anchor="end">Zingy</text>
+    <text x="156" y="119" text-anchor="end">Rich</text>
+  </g>
+  <g transform="translate(30 30)"><text font-size="38" font-weight="700" fill="#2b3bff" letter-spacing="-1.5">94%</text><text y="22" font-size="13" fill="#6c6c67">style match</text></g>
+  <g transform="translate(30 300)" font-size="13" fill="#121212"><rect width="14" height="14" rx="3" fill="#2b3bff" fill-opacity=".35"/><text x="22" y="12">Your taste</text><rect y="22" width="14" height="14" rx="3" fill="none" stroke="#121212" stroke-dasharray="3 2"/><text x="22" y="34">Bright and fresh</text></g>
+</svg>
